@@ -554,6 +554,41 @@ const schema = {
       </div>
     </header>
 
+    <section id="treatments">
+      <div class="wrap">
+        <p class="eyebrow">Treatments</p>
+        <h2>Beauty and skincare treatments near Fareham</h2>
+        <div class="grid">
+          {
+            treatments.map((t) => (
+              <article class="card">
+                <h3>{t.name}</h3>
+                <p>{t.desc}</p>
+                {t.detail && (
+                  <a class="card-detail" href={t.detail}>Explore {t.name} in Fareham →</a>
+                )}
+                <a class="card-cta" href={BOOKING_URL}>Book on Treatwell →</a>
+              </article>
+            ))
+          }
+        </div>
+        <div class="treatment-page-links" aria-label="Learn more about treatments" style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:.75rem;">
+          <a class="btn btn-ghost" href="/treatments/caci-facials-fareham/">Learn about CACI facials</a>
+          <a class="btn btn-ghost" href="/treatments/dermaplaning-fareham/">Dermaplaning in Fareham</a>
+          <a class="btn btn-ghost" href="/treatments/microneedling-fareham/">Learn about microneedling</a>
+          <a class="btn btn-ghost" href="/treatments/jet-plasma-fareham/">Discover Jet Plasma</a>
+          <a class="btn btn-ghost" href="/treatments/waxing-fareham/">Explore waxing in Fareham</a>
+          <a class="btn btn-ghost" href="/treatments/massage-fareham/">Explore massage treatments</a>
+          <a class="btn btn-ghost" href="/treatments/pregnancy-massage-fareham/">Pregnancy massage in Fareham</a>
+        </div>
+        <p style="margin-top:1.5rem;">
+          <a class="btn btn-primary" href={BOOKING_URL}
+            >Explore treatments on Treatwell</a
+          >
+        </p>
+      </div>
+    </section>
+
     <!-- REELS -->
     <section id="fresh">
       <div class="wrap">
@@ -606,41 +641,6 @@ const schema = {
       </div>
     </section>
 
-
-    <section id="treatments">
-      <div class="wrap">
-        <p class="eyebrow">Treatments</p>
-        <h2>Beauty and skincare treatments near Fareham</h2>
-        <div class="grid">
-          {
-            treatments.map((t) => (
-              <article class="card">
-                <h3>{t.name}</h3>
-                <p>{t.desc}</p>
-                {t.detail && (
-                  <a class="card-detail" href={t.detail}>Explore {t.name} in Fareham →</a>
-                )}
-                <a class="card-cta" href={BOOKING_URL}>Book on Treatwell →</a>
-              </article>
-            ))
-          }
-        </div>
-        <div class="treatment-page-links" aria-label="Learn more about treatments" style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:.75rem;">
-          <a class="btn btn-ghost" href="/treatments/caci-facials-fareham/">Learn about CACI facials</a>
-          <a class="btn btn-ghost" href="/treatments/dermaplaning-fareham/">Dermaplaning in Fareham</a>
-          <a class="btn btn-ghost" href="/treatments/microneedling-fareham/">Learn about microneedling</a>
-          <a class="btn btn-ghost" href="/treatments/jet-plasma-fareham/">Discover Jet Plasma</a>
-          <a class="btn btn-ghost" href="/treatments/waxing-fareham/">Explore waxing in Fareham</a>
-          <a class="btn btn-ghost" href="/treatments/massage-fareham/">Explore massage treatments</a>
-          <a class="btn btn-ghost" href="/treatments/pregnancy-massage-fareham/">Pregnancy massage in Fareham</a>
-        </div>
-        <p style="margin-top:1.5rem;">
-          <a class="btn btn-primary" href={BOOKING_URL}
-            >Explore treatments on Treatwell</a
-          >
-        </p>
-      </div>
-    </section>
 
     <!-- DISCOVER BEAUTY SERVICES -->
     <section id="beauty-services">
