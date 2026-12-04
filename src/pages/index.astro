@@ -1,5 +1,6 @@
 ---
 import SiteMenuBehaviour from "../components/SiteMenuBehaviour.astro";
+import { getVideoObjects } from "../data/videoSeo";
 import SiteNavigation from "../components/SiteNavigation.astro";
 // Forever Young Beauty by Layla — SEO-optimised homepage
 import { DIRECTIONS_URL, GEO, BOOKING_URL, TREATWELL_URL, WHATSAPP_URL } from "../data/site";
@@ -209,7 +210,7 @@ const schema = {
     <meta name="twitter:image" content={`${business.url}/images/og-image.jpg`} />
 
     <!-- LocalBusiness structured data -->
-    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} /><script type="application/ld+json" set:html={JSON.stringify(getVideoObjects(["reel1","reel2","reel3"]))} />
 
     <style>
       :root {
