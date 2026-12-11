@@ -1,0 +1,62 @@
+---
+import { films } from '../../data/watch';
+import { getVideoObjects } from '../../data/videoSeo';
+import { SITE_URL, BOOKING_URL, WHATSAPP_URL } from '../../data/site';
+
+export function getStaticPaths() {
+  return films.map(film => ({ params: { slug: film.slug }, props: { film } }));
+}
+const { film } = Astro.props;
+const canonical = SITE_URL + film.path;
+const schema = { ...getVideoObjects([film.id])[0], url: canonical, mainEntityOfPage: canonical };
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Watch {film.title} in Fareham | Forever Young Beauty by Layla</title>
+  <meta name="description" content={film.description}/>
+  <link rel="canonical" href={canonical}/>
+  <link rel="icon" href="/images/fyb-header-logo.svg"/>
+  <script type="application/ld+json" set:html={JSON.stringify(schema)}/>
+</head>
+<body>
+  <header><a href="/">Forever Young Beauty <em>by Layla</em></a></header>
+  <main>
+    <h1>{film.title}</h1>
+    <video controls playsinline preload="none" src={film.file} poster={film.thumbnail} aria-label={film.name}>
+      <a href={film.file}>Open the video</a>
+    </video>
+    <p>{film.description}</p>
+    <a href={film.related}>{film.related === '/' ? 'Explore treatments' : 'Read about ' + film.title}</a>
+    <nav aria-label="Bookings and enquiries">
+      <a href={BOOKING_URL}>Book on Treatwell</a>
+      <a href={WHATSAPP_URL}>Ask Layla on WhatsApp</a>
+    </nav>
+    <aside>
+      <h2>More treatment videos</h2>
+      {films.filter(item => item.id !== film.id).map(item => <a href={item.path}>{item.title}</a>)}
+    </aside>
+  </main>
+  <footer>Abshot Country Club · Titchfield Common · Fareham</footer>
+</body>
+</html>
+<style>
+  body{margin:0;background:#faf7f2;color:#142c3a;text-align:center;font:1rem/1.6 system-ui}
+  header,footer{padding:1rem;background:#142c3a;color:#fff8eb}
+  header a{font:1.35rem Georgia,serif;text-decoration:none}
+  em{color:#ebce99}
+  main{max-width:54rem;margin:auto;padding:0 1rem 2rem}
+  h1,h2{font:normal clamp(1.8rem,4vw,2.8rem)/1.12 Georgia,serif;margin:1.25rem 0}
+  video{display:block;width:100%;height:clamp(15rem,56svh,38rem);object-fit:contain;background:#0c1b23;border-radius:1rem}
+  p{max-width:56ch;margin:1rem auto}
+  a{color:inherit;text-underline-offset:.22em}
+  nav{display:flex;justify-content:center;flex-wrap:wrap;gap:.65rem;margin:1.5rem 0}
+  nav a,aside a{display:inline-block;padding:.75rem 1.2rem}
+  nav a{border:1px solid #142c3a;text-decoration:none;border-radius:2rem}
+  nav a:first-child{color:white;background:#142c3a}
+  aside{border-top:1px solid #d2be96}
+  h2{font-size:1.5rem}
+  a:focus-visible{outline:3px solid #b47922;outline-offset:3px}
+</style>

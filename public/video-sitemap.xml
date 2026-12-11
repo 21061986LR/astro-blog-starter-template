@@ -1,51 +1,63 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
-    <loc>https://foreveryoungbeautybylayla.co.uk/</loc>
-    <video:video>
-      <video:thumbnail_loc>https://foreveryoungbeautybylayla.co.uk/images/poster1b.jpg</video:thumbnail_loc>
-      <video:title>LED light therapy at Forever Young Beauty by Layla</video:title>
-      <video:description>A short video showing LED light therapy in the Forever Young Beauty by Layla treatment room in Titchfield Common.</video:description>
-      <video:content_loc>https://foreveryoungbeautybylayla.co.uk/videos/reel1.mp4</video:content_loc>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://foreveryoungbeautybylayla.co.uk/images/poster2b.jpg</video:thumbnail_loc>
-      <video:title>Advanced skin treatment at Forever Young Beauty by Layla</video:title>
-      <video:description>A short video showing a skin treatment at Forever Young Beauty by Layla in Titchfield Common, Fareham.</video:description>
-      <video:content_loc>https://foreveryoungbeautybylayla.co.uk/videos/reel2.mp4</video:content_loc>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://foreveryoungbeautybylayla.co.uk/images/poster3b.jpg</video:thumbnail_loc>
-      <video:title>Facial and skincare treatment at Forever Young Beauty by Layla</video:title>
-      <video:description>A short facial and skincare treatment video from Forever Young Beauty by Layla in Titchfield Common.</video:description>
-      <video:content_loc>https://foreveryoungbeautybylayla.co.uk/videos/reel3.mp4</video:content_loc>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://foreveryoungbeautybylayla.co.uk/treatments/jet-plasma-fareham/</loc>
+    <loc>https://foreveryoungbeautybylayla.co.uk/watch/jet-plasma/</loc>
     <video:video>
       <video:thumbnail_loc>https://foreveryoungbeautybylayla.co.uk/videos/Jet_Plasma_Highlight-poster.jpg</video:thumbnail_loc>
       <video:title>Jet Plasma treatment at Forever Young Beauty by Layla</video:title>
       <video:description>A short Jet Plasma treatment video from Forever Young Beauty by Layla in Titchfield Common, Fareham.</video:description>
       <video:content_loc>https://foreveryoungbeautybylayla.co.uk/videos/Jet_Plasma_Highlight.mp4</video:content_loc>
+      <video:publication_date>2026-08-21T11:33:49Z</video:publication_date>
     </video:video>
   </url>
   <url>
-    <loc>https://foreveryoungbeautybylayla.co.uk/treatments/microneedling-fareham/</loc>
+    <loc>https://foreveryoungbeautybylayla.co.uk/watch/microneedling/</loc>
     <video:video>
       <video:thumbnail_loc>https://foreveryoungbeautybylayla.co.uk/videos/Microneedling_Highlight-poster.jpg</video:thumbnail_loc>
       <video:title>Microneedling treatment at Forever Young Beauty by Layla</video:title>
       <video:description>A short microneedling treatment video from Forever Young Beauty by Layla in Titchfield Common, Fareham.</video:description>
       <video:content_loc>https://foreveryoungbeautybylayla.co.uk/videos/Microneedling_Highlight.mp4</video:content_loc>
+      <video:publication_date>2026-09-30T18:46:29Z</video:publication_date>
     </video:video>
   </url>
   <url>
-    <loc>https://foreveryoungbeautybylayla.co.uk/skin-concerns/acne-scarring-fareham/</loc>
+    <loc>https://foreveryoungbeautybylayla.co.uk/watch/led-light-therapy/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://foreveryoungbeautybylayla.co.uk/images/poster1b.jpg</video:thumbnail_loc>
+      <video:title>LED light therapy at Forever Young Beauty by Layla</video:title>
+      <video:description>A short video showing LED light therapy in the Forever Young Beauty by Layla treatment room in Titchfield Common.</video:description>
+      <video:content_loc>https://foreveryoungbeautybylayla.co.uk/videos/reel1.mp4</video:content_loc>
+      <video:publication_date>2026-08-04T19:18:51Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://foreveryoungbeautybylayla.co.uk/watch/advanced-skin-treatment/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://foreveryoungbeautybylayla.co.uk/images/poster2b.jpg</video:thumbnail_loc>
+      <video:title>Advanced skin treatment at Forever Young Beauty by Layla</video:title>
+      <video:description>A short video showing a skin treatment at Forever Young Beauty by Layla in Titchfield Common, Fareham.</video:description>
+      <video:content_loc>https://foreveryoungbeautybylayla.co.uk/videos/reel2.mp4</video:content_loc>
+      <video:publication_date>2026-08-04T19:18:51Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://foreveryoungbeautybylayla.co.uk/watch/facial-skincare/</loc>
+    <video:video>
+      <video:thumbnail_loc>https://foreveryoungbeautybylayla.co.uk/images/poster3b.jpg</video:thumbnail_loc>
+      <video:title>Facial and skincare treatment at Forever Young Beauty by Layla</video:title>
+      <video:description>A short facial and skincare treatment video from Forever Young Beauty by Layla in Titchfield Common.</video:description>
+      <video:content_loc>https://foreveryoungbeautybylayla.co.uk/videos/reel3.mp4</video:content_loc>
+      <video:publication_date>2026-08-04T19:18:51Z</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://foreveryoungbeautybylayla.co.uk/watch/acne-scarring/</loc>
     <video:video>
       <video:thumbnail_loc>https://foreveryoungbeautybylayla.co.uk/videos/Acne_Scarring_Microneedling-poster.png</video:thumbnail_loc>
       <video:title>Microneedling for acne scarring and skin texture at Forever Young Beauty by Layla</video:title>
       <video:description>Layla demonstrates microneedling skincare in a short video accompanying information about acne scarring and skin texture.</video:description>
       <video:content_loc>https://foreveryoungbeautybylayla.co.uk/videos/Acne_Scarring_Microneedling.mp4</video:content_loc>
+      <video:publication_date>2026-11-08T14:00:33Z</video:publication_date>
     </video:video>
   </url>
 </urlset>
