@@ -76,7 +76,7 @@ export const onRequest = defineMiddleware(async ({ url }, next) => {
     const release = import.meta.env.PUBLIC_FYB_RELEASE === "approved";
     const stream = import.meta.env.PUBLIC_GA4_MEASUREMENT_ID || "";
     fixedHtml = fixedHtml.replace(/<script\b[^>]*src="\/booking-tracking\.js"[^>]*><\/script>/g, "");
-    if (!release && path.startsWith("/watch/")) {
+    if (process.env.CF_PAGES_BRANCH !== "main" && path.startsWith("/watch/")) {
       fixedHtml = fixedHtml.replace("</head>", '<meta name="robots" content="noindex,follow"></head>');
     }
     if (release && /^G-[A-Z0-9]{6,16}$/.test(stream)) {
