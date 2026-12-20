@@ -28,12 +28,12 @@ const schema = { ...getVideoObjects([film.id])[0], url: canonical, mainEntityOfP
     <video controls playsinline preload="none" src={film.file} poster={film.thumbnail} aria-label={film.name}>
       <a href={film.file}>Open the video</a>
     </video>
-    <p>{film.description}</p>
-    <a href={film.related}>{film.related === '/' ? 'Explore treatments' : 'Read about ' + film.title}</a>
     <nav aria-label="Bookings and enquiries">
       <a href={BOOKING_URL}>Book on Treatwell</a>
       <a href={WHATSAPP_URL}>Ask Layla on WhatsApp</a>
     </nav>
+    <p>{film.description}</p>
+    <a href={film.related}>{film.related === '/' ? 'Explore treatments' : 'Read about ' + film.title}</a>
     <aside>
       <h2>More treatment videos</h2>
       {films.filter(item => item.id !== film.id).map(item => <a href={item.path}>{item.title}</a>)}
@@ -52,11 +52,22 @@ const schema = { ...getVideoObjects([film.id])[0], url: canonical, mainEntityOfP
   video{display:block;width:100%;height:clamp(15rem,56svh,38rem);object-fit:contain;background:#0c1b23;border-radius:1rem}
   p{max-width:56ch;margin:1rem auto}
   a{color:inherit;text-underline-offset:.22em}
-  nav{display:flex;justify-content:center;flex-wrap:wrap;gap:.65rem;margin:1.5rem 0}
+  nav{display:flex;justify-content:center;flex-wrap:wrap;gap:.65rem;margin:.65rem 0 1rem}
   nav a,aside a{display:inline-block;padding:.75rem 1.2rem}
   nav a{border:1px solid #142c3a;text-decoration:none;border-radius:2rem}
   nav a:first-child{color:white;background:#142c3a}
   aside{border-top:1px solid #d2be96}
   h2{font-size:1.5rem}
   a:focus-visible{outline:3px solid #b47922;outline-offset:3px}
+  @media (orientation:portrait) and (max-height:700px), (orientation:landscape) and (max-height:440px) {
+    header{padding:.18rem}
+    header a{font-size:1rem}
+    h1{font-size:1.28rem;margin:.35rem 0}
+  }
+  @media (orientation:landscape) and (min-width:568px) and (max-height:440px) {
+    main{display:grid;grid-template-columns:minmax(0,1fr) 15rem;column-gap:1rem}
+    main > *{grid-column:1/-1}
+    main > video{grid-column:1}
+    main > nav{grid-column:2;align-self:center;margin:0}
+  }
 </style>
