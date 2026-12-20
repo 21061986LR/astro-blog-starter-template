@@ -38,6 +38,7 @@ const treatments = [
   {
     name: "Microneedling & Skin Rejuvenation",
     detail: "/treatments/microneedling-fareham/",
+    extra: { href: "/skin-concerns/acne-scarring-fareham/", label: "Options for acne scars and uneven texture" },
     desc: "Concerned about uneven skin texture, fine lines or certain acne scars? Let's explore whether microneedling could suit your skin, including what to expect from recovery and aftercare.",
   },
   {
@@ -48,11 +49,14 @@ const treatments = [
   {
     name: "Waxing & Tinting",
     detail: "/treatments/waxing-fareham/",
+    linkLabel: "Explore waxing in Fareham",
+    extra: { href: "/treatments/brows-lashes-fareham/", label: "Brow and lash tinting" },
     desc: "Full waxing menu for ladies and men — from lip and brow to Hollywood — plus eyebrow and eyelash tinting.",
   },
   {
     name: "Massage Therapy",
     detail: "/treatments/massage-fareham/",
+    extra: { href: "/treatments/massage-fareham/#sports-massage", label: "How to book sports massage" },
     desc: "Time to unwind? Choose from aromatherapy, Swedish, deep tissue, pregnancy and lymphatic drainage massage in my calm, private treatment room — including full body or back, neck and shoulders.",
   },
   {
@@ -279,6 +283,8 @@ const schema = {
       }
       .btn-primary { background: var(--gold); color: var(--navy-deep); }
       .btn-primary:hover { background: var(--gold-dark); color: #fff; }
+      .hero .cta-row { margin-bottom: .65rem; }
+      .hero .cta-row .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; text-align: center; }
       .hero .btn-ghost { border: 1.5px solid var(--silver); color: var(--silver); }
       .btn-ghost { border: 1.5px solid var(--navy); color: var(--navy); }
 
@@ -308,7 +314,7 @@ const schema = {
         outline: none;
       }
       .card:focus-within { box-shadow: 0 0 0 3px rgba(176,154,110,0.45); }
-      .card-detail { margin-top: 1rem; font-size: 0.88rem; font-weight: 700; color: var(--navy); text-underline-offset: 3px; }
+      .card-detail { display: flex; align-items: center; min-height: 44px; margin-top: .4rem; font-size: 0.88rem; font-weight: 700; color: var(--navy); text-underline-offset: 3px; }
       .card-detail:hover { color: var(--gold-dark); }
       .card a:focus-visible { outline: 2px solid var(--gold-dark); outline-offset: 3px; border-radius: 2px; }
       .card h3 { font-size: 1.12rem; margin-bottom: 0.4rem; color: var(--navy); }
@@ -390,6 +396,7 @@ const schema = {
       /* Hours + contact */
       .studio { display: grid; gap: 1rem; }
       .studio button {
+        width: min(100%, 720px);
         padding: 0; border: 0; background: none; cursor: zoom-in;
         border-radius: 14px; overflow: hidden; display: block;
         position: relative;
@@ -541,17 +548,16 @@ const schema = {
         <div>
           <h1>Beauty, Skincare &amp; Facial Treatments in Fareham</h1>
           <p class="lede">
-            Facials, skincare, waxing and massage in Titchfield Common,
-            near Fareham, Locks Heath and Whiteley.
-          </p>
-          <div class="stars" aria-label="Rated 5 out of 5 stars">★★★★★</div>
-          <p class="rating-line">
-            Rated 5.0 from over 500 Treatwell reviews · Treatwell Top Rated 2024, 2025 &amp; 2026
+            Facials, waxing and massage at Abshot Country Club in Titchfield Common.
           </p>
           <div class="cta-row">
             <a class="btn btn-primary" href={BOOKING_URL}>Book on Treatwell</a>
             <a class="btn btn-ghost whatsapp-white" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp Layla</a>
           </div>
+          <div class="stars" aria-label="Rated 5 out of 5 stars">★★★★★</div>
+          <p class="rating-line">
+            Rated 5.0 from over 500 Treatwell reviews · Treatwell Top Rated 2024, 2025 &amp; 2026
+          </p>
         </div>
       </div>
     </header>
@@ -567,7 +573,10 @@ const schema = {
                 <h3>{t.name}</h3>
                 <p>{t.desc}</p>
                 {t.detail && (
-                  <a class="card-detail" href={t.detail}>Explore {t.name} in Fareham →</a>
+                  <a class="card-detail" href={t.detail}>{t.linkLabel ?? ("Explore " + t.name + " in Fareham")} →</a>
+                )}
+                {t.extra && (
+                  <a class="card-detail" href={t.extra.href}>{t.extra.label} →</a>
                 )}
                 <a class="card-cta" href={BOOKING_URL}>Book on Treatwell →</a>
               </article>
@@ -656,7 +665,7 @@ const schema = {
           <p>Whether you're coming for your first facial, booking a regular waxing appointment or treating yourself to a massage, I want you to feel comfortable from the moment you arrive. I'll take time to listen to what you're looking for, explain your options and help you choose a treatment that feels right for you.</p>
           <p>You'll find me in my own calm, private treatment room at Abshot Country Club. Not sure where to start? You're very welcome to <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">ask me a question on WhatsApp</a> before booking.</p>
         </div>
-        <p>Choose from <a href="/treatments/dermaplaning-fareham/">dermaplaning</a>, <a href="/treatments/microneedling-fareham/">microneedling</a>, <a href="/treatments/caci-facials-fareham/">CACI facial toning</a>, <a href="/treatments/waxing-fareham/">waxing and tinting</a>, or a <a href="/treatments/massage-fareham/">relaxing massage</a>. Not sure which treatment may suit your skin? Ask Layla on WhatsApp before booking through Treatwell.</p>
+        <p>Choose from <a href="/treatments/dermaplaning-fareham/">dermaplaning</a>, <a href="/treatments/microneedling-fareham/">microneedling</a>, <a href="/treatments/caci-facials-fareham/">CACI facial toning</a>, <a href="/treatments/waxing-fareham/">waxing</a>, <a href="/treatments/brows-lashes-fareham/">brow and lash tinting</a>, or a <a href="/treatments/massage-fareham/">relaxing massage</a>. Not sure which treatment may suit your skin? Ask Layla on WhatsApp before booking through Treatwell.</p>
         <div class="btn-row">
           <a class="btn btn-primary" href={BOOKING_URL}>Book on Treatwell</a>
           <a class="btn btn-ghost whatsapp-white" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Ask Layla on WhatsApp</a>
@@ -850,11 +859,19 @@ const schema = {
         var footer = document.querySelector("footer.site");
         if (!bar || !hero) return;
 
-        var heroHasLeftViewport = false;
-        var footerIsInViewport = false;
+        // A fast scroll can skip the whole CTA without changing its intersection.
+        // Measure once per frame and only mutate the bar on state changes.
+        var scheduled = false;
+        var shown = false;
+        var mobile = window.matchMedia("(max-width: 860px)");
 
-        function updateBar() {
-          var visible = heroHasLeftViewport && !footerIsInViewport;
+        function syncBar() {
+          scheduled = false;
+          var visible = mobile.matches &&
+            hero.getBoundingClientRect().bottom <= 0 &&
+            (!footer || footer.getBoundingClientRect().top >= window.innerHeight);
+          if (visible === shown) return;
+          shown = visible;
           bar.classList.toggle("is-visible", visible);
           if (visible) {
             bar.removeAttribute("inert");
@@ -865,37 +882,22 @@ const schema = {
           }
         }
 
-        if (!("IntersectionObserver" in window)) {
-          // Fallback for older browsers: use the actual section positions.
-          function onScroll() {
-            heroHasLeftViewport = hero.getBoundingClientRect().bottom < 0;
-            footerIsInViewport = footer
-              ? footer.getBoundingClientRect().top < window.innerHeight
-              : false;
-            updateBar();
-          }
-          window.addEventListener("scroll", onScroll, { passive: true });
-          window.addEventListener("resize", onScroll);
-          onScroll();
-          return;
+        function scheduleBar() {
+          if (scheduled) return;
+          scheduled = true;
+          window.requestAnimationFrame(syncBar);
         }
-        new IntersectionObserver(
-          function (entries) {
-            heroHasLeftViewport = !entries[0].isIntersecting &&
-              entries[0].boundingClientRect.bottom <= 0;
-            updateBar();
-          },
-          { threshold: 0 }
-        ).observe(hero);
-        if (footer) {
-          new IntersectionObserver(
-            function (entries) {
-              footerIsInViewport = entries[0].isIntersecting;
-              updateBar();
-            },
-            { threshold: 0 }
-          ).observe(footer);
+
+        window.addEventListener("scroll", scheduleBar, { passive: true });
+        window.addEventListener("resize", scheduleBar);
+        window.addEventListener("pageshow", scheduleBar);
+        if ("ResizeObserver" in window) {
+          var sizes = new ResizeObserver(scheduleBar);
+          sizes.observe(document.body);
+          sizes.observe(hero);
+          if (footer) sizes.observe(footer);
         }
+        syncBar();
       })();
     </script>
   <SiteMenuBehaviour />
