@@ -33,7 +33,13 @@ const schema = { ...getVideoObjects([film.id])[0], url: canonical, mainEntityOfP
       <a href={WHATSAPP_URL}>Ask Layla on WhatsApp</a>
     </nav>
     <p>{film.description}</p>
-    <a href={film.related}>{film.related === '/' ? 'Explore treatments' : 'Read about ' + film.title}</a>
+    <a href={film.related === '/' ? '/#treatments' : film.related}>{film.related === '/' ? 'Explore treatments' : 'Read about ' + film.title}</a>
+    {film.id === 'microneedling' && (
+      <p>Considering microneedling for marks left by acne? Read about <a href="/skin-concerns/acne-scarring-fareham/">acne scars, changes in skin colour and treatment options in Fareham</a>.</p>
+    )}
+    {film.id === 'reel3' && (
+      <p>Choosing a facial at Abshot Country Club? Compare <a href="/treatments/caci-facials-fareham/">CACI facials</a> and <a href="/treatments/dermaplaning-fareham/">dermaplaning</a> before booking.</p>
+    )}
     <aside>
       <h2>More treatment videos</h2>
       {films.filter(item => item.id !== film.id).map(item => <a href={item.path}>{item.title}</a>)}
