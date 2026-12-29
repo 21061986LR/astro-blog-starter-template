@@ -1,11 +1,16 @@
 ---
 interface Props {
-  brand: "google" | "instagram" | "facebook" | "treatwell";
+  brand: "google" | "instagram" | "facebook" | "treatwell" | "whatsapp";
 }
 const { brand } = Astro.props;
 ---
 <span class={brand} aria-hidden="true">
-  {brand === "instagram" ? (
+  {brand === "whatsapp" ? (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+      <path fill="none" stroke="white" stroke-width="1.8" d="M3 21.2l1.35-4.8A9.4 9.4 0 1 1 7.8 20L3 21.2Z" />
+      <path d="M8.4 6.9c.25-.04.5 0 .64.34l1 2.4c.13.33-.08.56-.28.82l-.65.77c-.14.16-.15.35-.03.56a8.36 8.36 0 0 0 3.88 3.35c.27.11.42.08.61-.14l1.03-1.3c.16-.2.36-.23.63-.1l2.27 1.08c.24.12.3.25.27.58-.14 1.37-1.35 2.32-2.75 2.32-1.53 0-3.96-1.12-5.72-2.76-1.39-1.28-2.96-3.43-2.96-5.11 0-1.42.91-2.81 2.06-2.81Z" />
+    </svg>
+  ) : brand === "instagram" ? (
     <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
       <rect x="3" y="3" width="18" height="18" rx="5" />
       <circle cx="12" cy="12" r="4" />
@@ -33,5 +38,6 @@ const { brand } = Astro.props;
   span { display: grid; place-items: center; flex: 0 0 28px; height: 28px; overflow: hidden; color: white }
   .google, .treatwell { background: white; border-radius: 50% }
   .instagram { background: linear-gradient(45deg,#feda75,#e1306c,#833ab4); border-radius: 8px }
+  .whatsapp { background: #20bd5a; border-radius: 50% }
   .facebook { background: #1877f2; border-radius: 50% }
 </style>
