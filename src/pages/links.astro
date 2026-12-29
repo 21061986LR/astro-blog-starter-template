@@ -45,8 +45,7 @@ const schema = {"@context":"https://schema.org","@type":"WebPage","name":title,"
   <div class="booking-actions">
     <a class="button" href={booking}>Book on Treatwell</a>
     <a class="button whatsapp-link" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-      <LinkBrand brand="whatsapp" />
-      <span>WhatsApp Layla</span>
+      WhatsApp Layla
     </a>
   </div>
 </section></div></main>
@@ -82,12 +81,9 @@ a.button{display:inline-flex;align-items:center;justify-content:center;min-heigh
   .booking-actions { grid-template-columns:minmax(0,1fr) }
   .content .contact { padding:1.5rem 1rem }
 }
-/* Keep both buttons navy despite the site-wide green WhatsApp rule. */
-main .social-links a.whatsapp-link, main .booking-actions a.whatsapp-link {
-  background:#1b3a4c!important; color:white!important; border-color:#b09a6e!important;
+.social-links a.whatsapp-link, .booking-actions a.whatsapp-link {
+  background: white; color: #1b3a4c; border: 1.5px solid #1b3a4c;
 }
-main .social-links a.whatsapp-link:is(:hover,:focus-visible),
-main .booking-actions a.whatsapp-link:is(:hover,:focus-visible) {
-  background:#31576a!important;
-}
+.social-links a.whatsapp-link:is(:hover,:focus-visible),
+.booking-actions a.whatsapp-link:is(:hover,:focus-visible) { background: #eef1f3 }
 </style>
