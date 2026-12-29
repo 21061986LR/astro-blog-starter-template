@@ -42,7 +42,22 @@ const links = [
                     <circle cx="12" cy="12" r="4" />
                     <circle cx="17.5" cy="6.5" r=".5" />
                   </svg>
-                ) : brand === "google" ? "G" : brand === "facebook" ? "f" : "t"}
+                ) : brand === "google" ? (
+                  <svg width="20" height="20" viewBox="0 0 48 48">
+                    <path fill="#4285F4" d="M46.98 24.55c0-1.64-.15-3.22-.42-4.73H24v8.95h12.94a11.06 11.06 0 0 1-4.8 7.26v6h7.77c4.55-4.18 7.07-10.34 7.07-17.48Z"/>
+                    <path fill="#34A853" d="M24 48c6.48 0 11.92-2.15 15.91-5.97l-7.77-6a14.55 14.55 0 0 1-8.14 2.31c-6.26 0-11.56-4.23-13.46-9.92H2.5v6.22A24 24 0 0 0 24 48Z"/>
+                    <path fill="#FBBC05" d="M10.54 28.42a14.46 14.46 0 0 1 0-8.84v-6.22H2.5a24 24 0 0 0 0 21.28Z"/>
+                    <path fill="#EA4335" d="M24 9.66c3.55 0 6.74 1.22 9.25 3.62l6.9-6.9A23.23 23.23 0 0 0 24 0 24 24 0 0 0 2.5 13.36l8.04 6.22C12.44 13.89 17.74 9.66 24 9.66Z"/>
+                  </svg>
+                ) : brand === "facebook" ? (
+                  <svg width="28" height="28" viewBox="0 0 28 28" fill="white">
+                    <path d="M16.3 28V17.1h3.65l.55-4.25h-4.2v-2.7c0-1.24.35-2.07 2.12-2.07h2.25V4.3c-.4-.06-1.73-.17-3.28-.17-3.25 0-5.5 1.99-5.5 5.64v3.08H8.22v4.25h3.67V28Z"/>
+                  </svg>
+                ) : (
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="#ff624e">
+                    <path d="M6.5 3h5v4h6v4.2h-6v3.4c0 1.83.96 2.65 2.85 2.65 1.08 0 2.15-.28 3.15-.76v4.2c-1.24.57-2.77.86-4.25.86-4.36 0-6.75-2.33-6.75-6.61V3Z"/>
+                  </svg>
+                )}
               </span>
               {label}
               <span class="arrow" aria-hidden="true">↗</span>
@@ -71,17 +86,13 @@ const links = [
     border-radius: 12px; text-decoration: none; font-weight: 650;
     color: white; background: #1b3a4c;
   }
-  li:first-child a { background: #dfc99b; color: #172f3b }
   a:focus-visible { outline: 3px solid #31576a; outline-offset: 2px }
   li a:hover { background: #31576a }
-  li:first-child a:hover { background: #ebd9b5 }
   li span { flex: none; text-align: center; width: 28px; margin-right: 10px; font: bold 23px/28px Arial, sans-serif }
   .arrow { margin: 0 0 0 auto; width: 20px; font-size: 18px }
+  li a span:first-child { display: grid; place-items: center; height: 28px; overflow: hidden }
+  .google, .treatwell { background: white; border-radius: 50% }
   .instagram { background: linear-gradient(45deg,#feda75,#e1306c,#833ab4); border-radius: 8px }
-  svg { vertical-align: middle }
   .facebook { background: #1877f2; border-radius: 50% }
-  .google { color: #2862c8; background: white; border-radius: 50%; font-size: 20px }
-  .treatwell { color: #ff705e; font-size: 29px }
-  li:first-child .treatwell { color: #1b3a4c }
   @media (max-width: 360px) { li a { padding-inline: 10px; font-size: .94rem } }
 </style>
