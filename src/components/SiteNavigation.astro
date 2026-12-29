@@ -25,7 +25,7 @@ const treatmentGroups: MenuEntry[] = [
   { title: "Brows & Lashes", href: "/treatments/brows-lashes-fareham/" },
 ];
 const visitLinks = NAV_LINKS.filter((link) =>
-  ["/our-location/", "/#find-us"].includes(link.href)
+  ["/our-location/", "/#find-us", "/links/"].includes(link.href)
 );
 ---
 <nav aria-label="Site navigation">
@@ -50,10 +50,10 @@ const visitLinks = NAV_LINKS.filter((link) =>
     <div class="menu-group-links">
       <a href="/#first-visit">Your first visit</a>
       {visitLinks.map((link) => (
-        <a href={link.href} aria-current={currentPath === link.href ? "page" : undefined}>{link.label}</a>
+        <a href={link.href} aria-current={currentPath === link.href ? "page" : undefined}>{link.label === "Links" ? "Book & connect" : link.label}</a>
       ))}
     </div>
   </details>
-  <a href="/links/" aria-current={currentPath === "/links/" ? "page" : undefined}>All my links</a>
+  {currentPath !== "/links/" && <a href="/all-my-links/">All My Links</a>}
   <a class="menu-book" href={BOOKING_URL}>Book on Treatwell</a>
 </nav>
