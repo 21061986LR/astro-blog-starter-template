@@ -54,5 +54,6 @@ const visitLinks = NAV_LINKS.filter((link) =>
       ))}
     </div>
   </details>
+  {currentPath !== "/links/" && <a href="/all-my-links/">All My Links</a>}
   <a class="menu-book" href={BOOKING_URL}>Book on Treatwell</a>
 </nav>

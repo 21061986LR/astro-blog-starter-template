@@ -1,0 +1,43 @@
+---
+interface Props {
+  brand: "google" | "instagram" | "facebook" | "treatwell" | "whatsapp";
+}
+const { brand } = Astro.props;
+---
+<span class={brand} aria-hidden="true">
+  {brand === "whatsapp" ? (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+      <path fill="none" stroke="white" stroke-width="1.8" d="M3 21.2l1.35-4.8A9.4 9.4 0 1 1 7.8 20L3 21.2Z" />
+      <path d="M8.4 6.9c.25-.04.5 0 .64.34l1 2.4c.13.33-.08.56-.28.82l-.65.77c-.14.16-.15.35-.03.56a8.36 8.36 0 0 0 3.88 3.35c.27.11.42.08.61-.14l1.03-1.3c.16-.2.36-.23.63-.1l2.27 1.08c.24.12.3.25.27.58-.14 1.37-1.35 2.32-2.75 2.32-1.53 0-3.96-1.12-5.72-2.76-1.39-1.28-2.96-3.43-2.96-5.11 0-1.42.91-2.81 2.06-2.81Z" />
+    </svg>
+  ) : brand === "instagram" ? (
+    <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r=".5" />
+    </svg>
+  ) : brand === "google" ? (
+    <svg width="20" height="20" viewBox="0 0 48 48">
+      <path fill="#4285F4" d="M46.98 24.55c0-1.64-.15-3.22-.42-4.73H24v8.95h12.94a11.06 11.06 0 0 1-4.8 7.26v6h7.77c4.55-4.18 7.07-10.34 7.07-17.48Z"/>
+      <path fill="#34A853" d="M24 48c6.48 0 11.92-2.15 15.91-5.97l-7.77-6a14.55 14.55 0 0 1-8.14 2.31c-6.26 0-11.56-4.23-13.46-9.92H2.5v6.22A24 24 0 0 0 24 48Z"/>
+      <path fill="#FBBC05" d="M10.54 28.42a14.46 14.46 0 0 1 0-8.84v-6.22H2.5a24 24 0 0 0 0 21.28Z"/>
+      <path fill="#EA4335" d="M24 9.66c3.55 0 6.74 1.22 9.25 3.62l6.9-6.9A23.23 23.23 0 0 0 24 0 24 24 0 0 0 2.5 13.36l8.04 6.22C12.44 13.89 17.74 9.66 24 9.66Z"/>
+    </svg>
+  ) : brand === "facebook" ? (
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="white">
+      <path d="M16.3 28V17.1h3.65l.55-4.25h-4.2v-2.7c0-1.24.35-2.07 2.12-2.07h2.25V4.3c-.4-.06-1.73-.17-3.28-.17-3.25 0-5.5 1.99-5.5 5.64v3.08H8.22v4.25h3.67V28Z"/>
+    </svg>
+  ) : (
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="#ff624e">
+      <path d="M6.5 3h5v4h6v4.2h-6v3.4c0 1.83.96 2.65 2.85 2.65 1.08 0 2.15-.28 3.15-.76v4.2c-1.24.57-2.77.86-4.25.86-4.36 0-6.75-2.33-6.75-6.61V3Z"/>
+    </svg>
+  )}
+</span>
+
+<style>
+  span { display: grid; place-items: center; flex: 0 0 28px; height: 28px; overflow: hidden; color: white }
+  .google, .treatwell { background: white; border-radius: 50% }
+  .instagram { background: linear-gradient(45deg,#feda75,#e1306c,#833ab4); border-radius: 8px }
+  .whatsapp { background: #20bd5a; border-radius: 50% }
+  .facebook { background: #1877f2; border-radius: 50% }
+</style>
