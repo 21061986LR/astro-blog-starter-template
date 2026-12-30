@@ -1,4 +1,5 @@
 ---
+import "../../styles/treatment-editorial.css";
 import SiteMenuBehaviour from "../../components/SiteMenuBehaviour.astro";
 import SiteNavigation from "../../components/SiteNavigation.astro";
 import { TREATMENT_PAGES, PROVIDER, DIRECTIONS_URL, BOOKING_URL, WHATSAPP_URL } from "../../data/site";
@@ -29,7 +30,7 @@ const schema = {
     <link rel="icon" type="image/svg+xml" sizes="any" href="/images/fyb-header-logo.svg" /><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={canonical}/><meta name="robots" content="index,follow"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:type" content="website"/><script type="application/ld+json" set:html={JSON.stringify(schema)} /></head>
 <body>
 <header class="top"><a class="brand" href="/" aria-label="Forever Young Beauty homepage"><strong>Forever Young Beauty</strong><span>by Layla</span></a><a class="corner-logo" href="/" aria-label="Return to homepage"><img src="/images/fyb-wordmark-1.png" alt="Forever Young Beauty logo" width="62" height="62" loading="eager" /></a><details class="menu"><summary aria-label="Open site menu"><span class="hamburger" aria-hidden="true">☰</span></summary><SiteNavigation currentPath={path} /></details></header>
-<main><section class="hero"><div class="inner"><p class="eyebrow">Forever Young Beauty by Layla · Titchfield Common</p><h1>Pregnancy Massage in Fareham</h1><p class="lead">A calm, adapted massage treatment with Layla in a private treatment room at Abshot Country Club, Titchfield Common.</p><a class="button" href={booking}>Book on Treatwell</a></div></section>
+<main><section class="hero treatment-cover" data-family="pregnancy-massage"><img class="cover-photo" src="/images/room-wide.jpg" alt="" fetchpriority="high" /><div class="inner"><p class="eyebrow">Pregnancy massage · Abshot Country Club</p><h1>Pregnancy Massage in Fareham</h1><p class="lead">A calm, adapted massage treatment with Layla in a private treatment room at Abshot Country Club, Titchfield Common.</p><a class="button" href={booking}>Book on Treatwell</a></div></section>
 <div class="content">
 <details class="service-switcher"><summary>Other massage treatments</summary><div class="service-switcher-links"><a href="/treatments/massage-fareham/">All Massage Options</a><a href="/treatments/massage-fareham/#swedish-aromatherapy">Swedish &amp; Aromatherapy</a><a href="/treatments/massage-fareham/#deep-tissue">Deep Tissue</a><a href="/treatments/massage-fareham/#sports-massage">Sports Massage</a><a href="/treatments/massage-fareham/#lymphatic-drainage">Lymphatic Drainage</a></div></details>
 
