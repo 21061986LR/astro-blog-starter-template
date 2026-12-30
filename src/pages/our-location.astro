@@ -1,6 +1,7 @@
 ---
 import SiteMenuBehaviour from "../components/SiteMenuBehaviour.astro";
 import SiteNavigation from "../components/SiteNavigation.astro";
+import DesktopNav from "../components/DesktopNav.astro";
 import { TREATMENT_PAGES, DIRECTIONS_URL, SITE_URL, BOOKING_URL, WHATSAPP_URL } from "../data/site";
 const path = "/our-location/";
 const title = "Forever Young Beauty by Layla | Abshot Country Club, Fareham";
@@ -23,6 +24,7 @@ const schema = {
 <head>
     <link rel="icon" type="image/svg+xml" sizes="any" href="/images/fyb-header-logo.svg" /><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={canonical}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:type" content="website"/><script type="application/ld+json" set:html={JSON.stringify(schema)} /></head>
 <body>
+<DesktopNav />
 <header class="top"><a class="brand" href="/" aria-label="Forever Young Beauty homepage"><strong>Forever Young Beauty</strong><span>by Layla</span></a><a class="corner-logo" href="/" aria-label="Return to homepage"><img src="/images/fyb-header-logo.svg" alt="Forever Young Beauty logo" width="62" height="62" loading="eager" /></a><details class="menu"><summary aria-label="Open site menu"><span class="hamburger" aria-hidden="true">☰</span></summary><SiteNavigation currentPath={path} /></details></header>
 <main><section class="hero"><div class="inner"><p class="eyebrow">Find us in Titchfield Common, Fareham</p><h1>Find Layla at Abshot Country Club, Fareham</h1><p class="lead">For your appointment with Forever Young Beauty by Layla, use Abshot Country Club, Little Abshot Road, Titchfield Common, Fareham PO14 4LN. There’s free parking at the club.</p><a class="button" href={booking}>Book on Treatwell</a></div></section>
 <div class="content">

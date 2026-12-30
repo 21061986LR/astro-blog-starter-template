@@ -4,6 +4,7 @@ import "../../styles/treatment-editorial.css";
 import TreatmentBreadcrumb from "../../components/TreatmentBreadcrumb.astro";
 import SiteMenuBehaviour from "../../components/SiteMenuBehaviour.astro";
 import SiteNavigation from "../../components/SiteNavigation.astro";
+import DesktopNav from "../../components/DesktopNav.astro";
 import { TREATMENT_PAGES, PROVIDER, DIRECTIONS_URL, BOOKING_URL, WHATSAPP_URL } from "../../data/site";
 const path = "/treatments/body-treatments-fareham/";
 const title = "Body Treatments in Fareham | Forever Young Beauty by Layla";
@@ -31,8 +32,10 @@ const schema = {
 <head>
     <link rel="icon" type="image/svg+xml" sizes="any" href="/images/fyb-header-logo.svg" /><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={canonical}/><meta name="robots" content="index,follow"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:type" content="website"/><script type="application/ld+json" set:html={JSON.stringify(schema)} /></head>
 <body>
+<DesktopNav />
 <header class="top"><a class="brand" href="/" aria-label="Forever Young Beauty homepage"><strong>Forever Young Beauty</strong><span>by Layla</span></a><a class="corner-logo" href="/" aria-label="Return to homepage"><img src="/images/fyb-wordmark-1.png" alt="Forever Young Beauty logo" width="62" height="62" loading="eager" /></a><details class="menu"><summary aria-label="Open site menu"><span class="hamburger" aria-hidden="true">☰</span></summary><SiteNavigation currentPath={path} /></details></header>
-<main><TreatmentBreadcrumb name="Body Treatments in Fareham" path={path} /><section class="hero treatment-cover" data-family="body-treatments"><div class="inner"><p class="eyebrow">Body treatments · Abshot Country Club</p><h1>Body Treatments in Fareham</h1><p class="lead">Choose a relaxing back treatment, a warm oil and salt polish or targeted care for the appearance of cellulite in my Titchfield Common studio.</p><a class="button" href={booking}>Book on Treatwell</a><p class="salon-rating">5.0 on Treatwell · 500+ salon reviews</p></div></section>
+<main><TreatmentBreadcrumb name="Body Treatments in Fareham" path={path} /><section class="hero treatment-cover" data-family="body-treatments"><div class="inner"><p class="eyebrow">Body treatments · Abshot Country Club</p><h1>Body Treatments in Fareham</h1><p class="lead">Choose a relaxing back treatment, a warm oil and salt polish or targeted care for the appearance of cellulite in my Titchfield Common studio.</p><div class="hero-actions"><a class="button" href={BOOKING_URL}>Book on Treatwell</a><a class="button chat" href={WHATSAPP_URL}>WhatsApp Layla</a></div>
+<p class="price-guide">See live prices and available times on Treatwell.</p><p class="salon-rating"><span aria-hidden="true">★★★★★</span> 5.0 on Treatwell · 500+ reviews<br />Treatwell Top Rated 2024, 2025 &amp; 2026</p></div></section>
 <div class="content">
 <details id="body-options" class="service-switcher"><summary>Compare body treatments</summary>
 <div class="service-switcher-links">
@@ -50,16 +53,16 @@ const schema = {
 <section id="monuspa-hot-oil-salt-scrub">
 <h2>MONUSpa Hot Oil &amp; Salt Scrub Polish</h2>
 <p>This 30-minute treatment combines warm oil with an exfoliating salt scrub to leave skin feeling smoother. It’s a good choice if you enjoy a textured body polish and have less time for your visit.</p>
-<p>If your skin is sensitive or you’ve recently had waxing, message me before booking so we can discuss timing.</p>
+<p>If your skin is sensitive or you’ve recently had waxing, <a href={WHATSAPP_URL}>message me before booking</a> so we can discuss timing.</p>
 </section>
 <section id="cellulite-reduction">
 <h2>Cellulite Reduction Therapy</h2>
-<p>This one-hour appointment focuses on the appearance of dimpled skin. We’ll discuss the area you’d like to focus on and what changes you hope to see. Results vary and I can’t promise a particular change in skin texture.</p>
+<p>Treatwell lists this one-hour option separately from vacuum treatment. It focuses on the appearance of dimpled skin. We’ll discuss the area you’d like to focus on and what changes you hope to see. <a href={WHATSAPP_URL}>Check the technique with me</a> before booking if you have a preference. Results vary.</p>
 </section>
 <section id="vacuum-treatment">
 <h2>Anti-Cellulite Vacuum Treatment</h2>
 <p>This option uses suction on the skin. If you’re comparing the two cellulite appointments, this is the one to choose when you specifically want vacuum treatment. You’ll find it under Weight Loss &amp; Cellulite Treatments on Treatwell. Allow an hour.</p>
-<p>If you bruise easily or have any concerns about suction, please message me first.</p>
+<p>If you bruise easily or have any concerns about suction, please <a href={WHATSAPP_URL}>message me first</a>.</p>
 </section>
 <TreatmentActions />
 <section id="ultrasound-therapy">
@@ -67,7 +70,7 @@ const schema = {
 <p>Please check availability with me before booking. Let me know which area you’re interested in so I can help you find the right appointment.</p>
 <a class="enquiry" href={WHATSAPP_URL}>WhatsApp Layla</a>
 </section>
-<section class="contact"><h2>Book body treatments in Fareham</h2><p>Abshot Country Club, Little Abshot Road, Titchfield Common, Fareham, Hampshire PO14 4LN. See <a href="/our-location/">how to find the studio</a>.</p><a class="button" href={booking}>Book on Treatwell</a><div class="contact-actions"><a class="contact-action maps-action" href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer">Directions on Google Maps</a><a class="contact-action whatsapp-action" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp Layla</a></div></section>
+<figure class="studio-view"><img src="/images/room-wide.jpg" alt="Private treatment room at Abshot Country Club" loading="lazy" /><figcaption>My treatment room in Titchfield Common</figcaption></figure><section class="contact"><h2>Book body treatments in Fareham</h2><p>Abshot Country Club, Little Abshot Road, Titchfield Common, Fareham, Hampshire PO14 4LN. See <a href="/our-location/">how to find the studio</a>.</p><a class="button" href={booking}>Book on Treatwell</a><div class="contact-actions"><a class="contact-action maps-action" href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer">Directions on Google Maps</a><a class="contact-action whatsapp-action" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp Layla</a></div></section>
 <nav aria-label="Other treatments"><h2>Explore more treatments</h2><div class="links">{TREATMENT_PAGES.filter((t) => t.href !== path).map((t) => <a href={t.href}>{t.label}</a>)}</div></nav>
 </div></main>
 <footer><a href="/">Forever Young Beauty by Layla</a> · Titchfield Common, Fareham</footer>

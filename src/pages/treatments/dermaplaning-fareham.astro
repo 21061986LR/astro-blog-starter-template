@@ -4,6 +4,7 @@ import "../../styles/treatment-editorial.css";
 import TreatmentBreadcrumb from "../../components/TreatmentBreadcrumb.astro";
 import SiteMenuBehaviour from "../../components/SiteMenuBehaviour.astro";
 import SiteNavigation from "../../components/SiteNavigation.astro";
+import DesktopNav from "../../components/DesktopNav.astro";
 import { TREATMENT_PAGES, PROVIDER, DIRECTIONS_URL, BOOKING_URL, WHATSAPP_URL } from "../../data/site";
 const path = "/treatments/dermaplaning-fareham/";
 const title = "Dermaplaning & Peach Fuzz Removal in Fareham | Layla";
@@ -31,8 +32,10 @@ const schema = {
 <head>
     <link rel="icon" type="image/svg+xml" sizes="any" href="/images/fyb-header-logo.svg" /><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={canonical}/><meta name="robots" content="index,follow"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:type" content="website"/><script type="application/ld+json" set:html={JSON.stringify(schema)} /></head>
 <body>
+<DesktopNav />
 <header class="top"><a class="brand" href="/" aria-label="Forever Young Beauty homepage"><strong>Forever Young Beauty</strong><span>by Layla</span></a><a class="corner-logo" href="/" aria-label="Return to homepage"><img src="/images/fyb-wordmark-1.png" alt="Forever Young Beauty logo" width="62" height="62" loading="eager" /></a><details class="menu"><summary aria-label="Open site menu"><span class="hamburger" aria-hidden="true">☰</span></summary><SiteNavigation currentPath={path} /></details></header>
-<main><TreatmentBreadcrumb name="Dermaplaning in Fareham" path={path} /><section class="hero treatment-cover" data-family="dermaplaning"><div class="inner"><p class="eyebrow">Facial care · Abshot Country Club</p><h1>Dermaplaning in Fareham</h1><p class="lead">Love the feeling of fresh, smooth skin? Dermaplaning gently removes surface dead skin cells and fine facial hair, helping your complexion look brighter and feel beautifully soft.</p><a class="button" href={booking}>Book on Treatwell</a></div></section>
+<main><TreatmentBreadcrumb name="Dermaplaning in Fareham" path={path} /><section class="hero treatment-cover" data-family="dermaplaning"><div class="inner"><p class="eyebrow">Facial care · Abshot Country Club</p><h1>Dermaplaning in Fareham</h1><p class="lead">Love the feeling of fresh, smooth skin? Dermaplaning gently removes surface dead skin cells and fine facial hair, helping your complexion look brighter and feel beautifully soft.</p><div class="hero-actions"><a class="button" href={BOOKING_URL}>Book on Treatwell</a><a class="button chat" href={WHATSAPP_URL}>WhatsApp Layla</a></div>
+<p class="price-guide">See live prices and available times on Treatwell.</p></div></section>
 <div class="content">
 <details class="service-switcher"><summary>Other face treatments</summary><div class="service-switcher-links"><a href="/treatments/caci-facials-fareham/">CACI Facials</a><a href="/treatments/caci-facials-fareham/#jowl-lift">CACI Jowl Lift</a></div></details>
 
