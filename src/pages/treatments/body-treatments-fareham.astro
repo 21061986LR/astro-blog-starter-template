@@ -1,0 +1,64 @@
+---
+import TreatmentBreadcrumb from "../../components/TreatmentBreadcrumb.astro";
+import SiteMenuBehaviour from "../../components/SiteMenuBehaviour.astro";
+import SiteNavigation from "../../components/SiteNavigation.astro";
+import { TREATMENT_PAGES, PROVIDER, DIRECTIONS_URL, BOOKING_URL, WHATSAPP_URL } from "../../data/site";
+const path = "/treatments/body-treatments-fareham/";
+const title = "Body Treatments in Fareham | Forever Young Beauty by Layla";
+const description = "Explore cellulite reduction therapy, ultrasound therapy, Skin Bliss Back Treatment and MONUSpa body polish with Layla in Titchfield Common, Fareham.";
+const canonical = "https://foreveryoungbeautybylayla.co.uk/treatments/body-treatments-fareham/";
+const booking = BOOKING_URL;
+const schema = {
+  "@context":"https://schema.org",
+  "@type":"Service",
+  "name":"Body Treatments in Fareham",
+  "description":description,
+  "url":canonical,
+  "provider":PROVIDER,
+  "areaServed":[
+    {"@type":"Place","name":"Fareham, Hampshire"},
+    {"@type":"Place","name":"Titchfield Common, Hampshire"},
+    {"@type":"Place","name":"Locks Heath, Hampshire"},
+    {"@type":"Place","name":"Park Gate, Hampshire"},
+    {"@type":"Place","name":"Whiteley, Hampshire"}
+  ]
+};
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/images/fyb-header-logo.svg" /><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={canonical}/><meta name="robots" content="index,follow"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:type" content="website"/><script type="application/ld+json" set:html={JSON.stringify(schema)} /></head>
+<body>
+<header class="top"><a class="brand" href="/" aria-label="Forever Young Beauty homepage"><strong>Forever Young Beauty</strong><span>by Layla</span></a><a class="corner-logo" href="/" aria-label="Return to homepage"><img src="/images/fyb-wordmark-1.png" alt="Forever Young Beauty logo" width="62" height="62" loading="eager" /></a><details class="menu"><summary aria-label="Open site menu"><span class="hamburger" aria-hidden="true">☰</span></summary><SiteNavigation currentPath={path} /></details></header>
+<main><TreatmentBreadcrumb name="Body Treatments in Fareham" path={path} /><section class="hero"><div class="inner"><p class="eyebrow">Forever Young Beauty by Layla · Titchfield Common</p><h1>Body Treatments in Fareham</h1><p class="lead">Explore Layla’s four body treatments at Abshot Country Club. Choose from the options below, and check Treatwell for current appointments.</p><a class="button" href={booking}>Book on Treatwell</a></div></section>
+<div class="content">
+<details id="body-options" class="service-switcher"><summary>Other body treatments</summary><div class="service-switcher-links"><a href="#cellulite-reduction">Cellulite Reduction Therapy</a><a href="#ultrasound-therapy">Ultrasound Therapy</a><a href="#skin-bliss-back-treatment">Skin Bliss Back Treatment</a><a href="#monuspa-hot-oil-salt-scrub">MONUSpa Hot Oil &amp; Salt Scrub Polish</a></div></details>
+<section id="cellulite-reduction"><h2>Cellulite Reduction Therapy</h2><p>If you are exploring options for the appearance of cellulite, ask Layla about the technique, realistic expectations and suitability before making an appointment.</p><p class="service-switcher-back"><a href="#body-options">Other body treatments</a></p></section>
+<section id="ultrasound-therapy"><h2>Ultrasound Therapy</h2><p>Ultrasound Therapy is listed as a separate appointment. Ask Layla about its purpose, technique, suitability and aftercare before booking.</p><p class="service-switcher-back"><a href="#body-options">Other body treatments</a></p></section>
+<section id="skin-bliss-back-treatment"><h2>Skin Bliss Back Treatment</h2><p>A dedicated appointment for your back. Ask Layla what is included and whether it suits your skin.</p><p class="service-switcher-back"><a href="#body-options">Other body treatments</a></p></section>
+<section id="monuspa-hot-oil-salt-scrub"><h2>MONUSpa Hot Oil &amp; Salt Scrub Polish</h2><p>A hot oil and salt scrub polish appointment. Ask Layla about the products used, particularly if you have any sensitivities.</p><p class="service-switcher-back"><a href="#body-options">Other body treatments</a></p></section>
+<section><h2>Find the right body treatment for you</h2><p>If you are unsure which treatment to choose, message Layla before booking. The <a href="https://www.treatwell.co.uk/place/forever-young-beauty-by-layla/">current Treatwell treatment menu</a> shows availability and appointment details.</p><p>Looking for relaxation or muscle-focused treatments instead? Explore <a href="/treatments/massage-fareham/">Layla’s massage options</a>.</p></section>
+<section class="contact"><h2>Book body treatments in Fareham</h2><p>Abshot Country Club, Little Abshot Road, Titchfield Common, Fareham, Hampshire PO14 4LN. See <a href="/our-location/">how to find the studio</a>.</p><a class="button" href={booking}>Book on Treatwell</a><div class="contact-actions"><a class="contact-action maps-action" href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer">Directions on Google Maps</a><a class="contact-action whatsapp-action" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp Layla</a></div></section>
+<nav aria-label="Other treatments"><h2>Explore more treatments</h2><div class="links">{TREATMENT_PAGES.filter((t) => t.href !== path).map((t) => <a href={t.href}>{t.label}</a>)}</div></nav>
+</div></main>
+<footer><a href="/">Forever Young Beauty by Layla</a> · Titchfield Common, Fareham</footer>
+<SiteMenuBehaviour />
+<script src="/booking-tracking.js" defer></script>
+</body></html>
+<style>
+a.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;text-align:center}
+:root{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#1b3a4c;background:#fff}*{box-sizing:border-box}body{margin:0;line-height:1.7}a{color:#1b3a4c}.top{position:relative;display:flex;align-items:center;justify-content:center;min-height:92px;padding:12px 78px 12px 85px;background:#1b3a4c;color:#fff}.top a{color:#fff;text-decoration:none}.top .brand{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.3}.brand strong{font-size:clamp(.95rem,3.4vw,1.3rem);white-space:nowrap}.brand span{font-family:Georgia,serif;color:#d9c79f;font-size:.96rem;margin-top:3px}.corner-logo{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:62px;height:62px;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;padding:2px;box-shadow:0 1px 5px #0002}.corner-logo img{width:100%;height:100%;object-fit:cover}.menu{position:absolute;right:13px;top:50%;transform:translateY(-50%);z-index:20}.menu summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:5px;color:#fff;padding:8px}.menu summary::-webkit-details-marker{display:none}.hamburger{font-size:1.55rem;line-height:1}.menu-label{font-size:.8rem}.menu nav{position:fixed;right:8px;top:72px;width:min(290px,calc(100vw - 16px));max-height:calc(100dvh - 85px);overflow-y:auto;background:#fff;border:1px solid #d7dfe3;border-radius:12px;box-shadow:0 8px 22px #10273330;padding:8px;display:flex;flex-direction:column}.menu nav a{color:#1b3a4c;text-decoration:none;padding:10px 12px;border-radius:7px;font-size:16px}.menu nav a:hover,.menu nav a:focus-visible{background:#eef1f3}.hero{background:linear-gradient(140deg,#1b3a4c,#31576a);color:#fff;padding:4.5rem 1.25rem}.inner{max-width:900px;margin:auto;text-align:center}.eyebrow{text-transform:uppercase;letter-spacing:.14em;color:#dfc99b;font-size:.78rem;font-weight:700}h1,h2,h3{font-family:Georgia,serif;line-height:1.2}h1{font-size:clamp(2rem,5vw,3.6rem);margin:.6rem 0 1rem}.lead{font-size:1.14rem;max-width:720px;margin:0 auto 2rem;color:#edf1f3}.button{background:#b09a6e;color:#172f3b;text-decoration:none;padding:.85rem 1.4rem;border-radius:99px;font-weight:700}.content{max-width:850px;margin:auto;padding:2.5rem 1.25rem}.content section{margin:0 0 2.5rem}.content h2{font-size:1.7rem;margin-bottom:.65rem}.content p{margin-top:0}.contact{background:#eef1f3;border-radius:18px;padding:2rem;margin-top:3rem!important}.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.8rem}.links a{display:block;background:#eef1f3;padding:1rem;border-radius:12px;text-decoration:none;font-weight:600}footer{padding:2rem 1rem;text-align:center;background:#1b3a4c;color:#fff}footer a{color:#fff}@media(max-width:560px){.top{padding-left:64px;padding-right:55px}.corner-logo{left:8px;width:54px;height:54px}.menu{right:6px}.menu-label{display:none}.hero{padding:3rem 1rem}.hero a.button{width:100%}.menu summary{min-width:48px;min-height:48px;justify-content:center}.menu nav a{min-height:44px;display:flex;align-items:center}}
+
+.contact-actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1rem}
+.contact-actions a.contact-action{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.8rem 1.25rem;border-radius:999px;font-weight:700;text-decoration:none;text-align:center;border:1.5px solid #1b3a4c}
+.contact-actions a.maps-action{background:#1b3a4c!important;color:#fff!important}
+.contact-actions a.whatsapp-action{background:#fff!important;color:#1b3a4c!important}
+.contact-actions a.maps-action:hover,.contact-actions a.maps-action:focus-visible{background:#31576a!important;color:#fff!important}
+.contact-actions a.whatsapp-action:hover,.contact-actions a.whatsapp-action:focus-visible{background:#f8f9fa!important;color:#1b3a4c!important}
+@media(max-width:560px){.contact-actions{flex-direction:column}.contact-actions a.contact-action{width:100%}}
+
+/* Consistent verified review cards across treatment pages. */
+blockquote{background:#fff!important;border:1px solid #dce1e3!important;border-top:3px solid #b09a6e!important;border-radius:14px!important;padding:1.4rem 1.6rem!important;margin:1.25rem 0!important;box-shadow:none!important}
+blockquote p{font-style:italic;line-height:1.75}
+blockquote footer{background:transparent!important;color:#626a70!important;font-size:.9rem!important;text-align:left!important;padding:0!important;margin-top:.8rem}
+</style>
