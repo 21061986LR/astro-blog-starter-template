@@ -1,4 +1,5 @@
 ---
+import TreatmentActions from "../../components/TreatmentActions.astro";
 import "../../styles/treatment-editorial.css";
 import TreatmentBreadcrumb from "../../components/TreatmentBreadcrumb.astro";
 import SiteMenuBehaviour from "../../components/SiteMenuBehaviour.astro";
@@ -6,7 +7,7 @@ import SiteNavigation from "../../components/SiteNavigation.astro";
 import { TREATMENT_PAGES, PROVIDER, DIRECTIONS_URL, BOOKING_URL, WHATSAPP_URL } from "../../data/site";
 const path = "/treatments/body-treatments-fareham/";
 const title = "Body Treatments in Fareham | Forever Young Beauty by Layla";
-const description = "Explore cellulite reduction therapy, ultrasound therapy, Skin Bliss Back Treatment and MONUSpa body polish with Layla in Titchfield Common, Fareham.";
+const description = "Explore Skin Bliss back care, MONUSpa salt scrubs and cellulite treatments with Layla at Abshot Country Club in Titchfield Common, Fareham.";
 const canonical = "https://foreveryoungbeautybylayla.co.uk/treatments/body-treatments-fareham/";
 const booking = BOOKING_URL;
 const schema = {
@@ -31,14 +32,41 @@ const schema = {
     <link rel="icon" type="image/svg+xml" sizes="any" href="/images/fyb-header-logo.svg" /><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={canonical}/><meta name="robots" content="index,follow"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:type" content="website"/><script type="application/ld+json" set:html={JSON.stringify(schema)} /></head>
 <body>
 <header class="top"><a class="brand" href="/" aria-label="Forever Young Beauty homepage"><strong>Forever Young Beauty</strong><span>by Layla</span></a><a class="corner-logo" href="/" aria-label="Return to homepage"><img src="/images/fyb-wordmark-1.png" alt="Forever Young Beauty logo" width="62" height="62" loading="eager" /></a><details class="menu"><summary aria-label="Open site menu"><span class="hamburger" aria-hidden="true">☰</span></summary><SiteNavigation currentPath={path} /></details></header>
-<main><TreatmentBreadcrumb name="Body Treatments in Fareham" path={path} /><section class="hero treatment-cover" data-family="body-treatments"><img class="cover-photo" src="/images/room-wide.jpg" alt="" fetchpriority="high" /><div class="inner"><p class="eyebrow">Body treatments · Abshot Country Club</p><h1>Body Treatments in Fareham</h1><p class="lead">From a back treatment to a hot oil and salt scrub, explore the four options in my private room in Titchfield Common.</p><a class="button" href={booking}>Book on Treatwell</a></div></section>
+<main><TreatmentBreadcrumb name="Body Treatments in Fareham" path={path} /><section class="hero treatment-cover" data-family="body-treatments"><div class="inner"><p class="eyebrow">Body treatments · Abshot Country Club</p><h1>Body Treatments in Fareham</h1><p class="lead">Choose a relaxing back treatment, a warm oil and salt polish or targeted care for the appearance of cellulite in my Titchfield Common studio.</p><a class="button" href={booking}>Book on Treatwell</a><p class="salon-rating">5.0 on Treatwell · 500+ salon reviews</p></div></section>
 <div class="content">
-<details id="body-options" class="service-switcher"><summary>Other body treatments</summary><div class="service-switcher-links"><a href="#cellulite-reduction">Cellulite Reduction Therapy</a><a href="#ultrasound-therapy">Ultrasound Therapy</a><a href="#skin-bliss-back-treatment">Skin Bliss Back Treatment</a><a href="#monuspa-hot-oil-salt-scrub">MONUSpa Hot Oil &amp; Salt Scrub Polish</a></div></details>
-<section id="cellulite-reduction"><h2>Cellulite Reduction Therapy</h2><p>If you are exploring options for the appearance of cellulite, ask Layla about the technique, realistic expectations and suitability before making an appointment.</p><p class="service-switcher-back"><a href="#body-options">Other body treatments</a></p></section>
-<section id="ultrasound-therapy"><h2>Ultrasound Therapy</h2><p>If you’re considering ultrasound, tell me what you’d like to focus on. I can explain the appointment and aftercare before you decide.</p><p class="service-switcher-back"><a href="#body-options">Other body treatments</a></p></section>
-<section id="skin-bliss-back-treatment"><h2>Skin Bliss Back Treatment</h2><p>A dedicated appointment for your back. Ask Layla what is included and whether it suits your skin.</p><p class="service-switcher-back"><a href="#body-options">Other body treatments</a></p></section>
-<section id="monuspa-hot-oil-salt-scrub"><h2>MONUSpa Hot Oil &amp; Salt Scrub Polish</h2><p>A hot oil and salt scrub polish appointment. Ask Layla about the products used, particularly if you have any sensitivities.</p><p class="service-switcher-back"><a href="#body-options">Other body treatments</a></p></section>
-<section><h2>Find the right body treatment for you</h2><p>If you are unsure which treatment to choose, message Layla before booking. The <a href={booking}>Treatwell booking menu</a> shows availability and appointment details.</p><p>Looking for relaxation or muscle-focused treatments instead? Explore <a href="/treatments/massage-fareham/">Layla’s massage options</a>.</p></section>
+<details id="body-options" class="service-switcher"><summary>Compare body treatments</summary>
+<div class="service-switcher-links">
+<a href="#skin-bliss-back-treatment">Skin Bliss Back Treatment</a>
+<a href="#monuspa-hot-oil-salt-scrub">MONUSpa Hot Oil &amp; Salt Scrub Polish</a>
+<a href="#cellulite-reduction">Cellulite Reduction Therapy</a>
+<a href="#vacuum-treatment">Anti-Cellulite Vacuum Treatment</a>
+<a href="#ultrasound-therapy">Ultrasound &amp; radiofrequency enquiries</a>
+</div></details>
+<section id="skin-bliss-back-treatment">
+<h2>Skin Bliss Back Treatment</h2>
+<p>Choose this hour-long appointment if you’d like to spend time caring for the skin on your back, an area that can be difficult to reach yourself. Tell me about any dry or sensitive patches so we can discuss what will feel comfortable.</p>
+<p>If it’s tight shoulders or aching muscles that brought you here, take a look at my <a href="/treatments/massage-fareham/">massage options</a> instead.</p>
+</section>
+<section id="monuspa-hot-oil-salt-scrub">
+<h2>MONUSpa Hot Oil &amp; Salt Scrub Polish</h2>
+<p>This 30-minute treatment combines warm oil with an exfoliating salt scrub to leave skin feeling smoother. It’s a good choice if you enjoy a textured body polish and have less time for your visit.</p>
+<p>If your skin is sensitive or you’ve recently had waxing, message me before booking so we can discuss timing.</p>
+</section>
+<section id="cellulite-reduction">
+<h2>Cellulite Reduction Therapy</h2>
+<p>This one-hour appointment focuses on the appearance of dimpled skin. We’ll discuss the area you’d like to focus on and what changes you hope to see. Results vary and I can’t promise a particular change in skin texture.</p>
+</section>
+<section id="vacuum-treatment">
+<h2>Anti-Cellulite Vacuum Treatment</h2>
+<p>This option uses suction on the skin. If you’re comparing the two cellulite appointments, this is the one to choose when you specifically want vacuum treatment. You’ll find it under Weight Loss &amp; Cellulite Treatments on Treatwell. Allow an hour.</p>
+<p>If you bruise easily or have any concerns about suction, please message me first.</p>
+</section>
+<TreatmentActions />
+<section id="ultrasound-therapy">
+<h2>Looking for ultrasound or radiofrequency body treatments?</h2>
+<p>Please check availability with me before booking. Let me know which area you’re interested in so I can help you find the right appointment.</p>
+<a class="enquiry" href={WHATSAPP_URL}>WhatsApp Layla</a>
+</section>
 <section class="contact"><h2>Book body treatments in Fareham</h2><p>Abshot Country Club, Little Abshot Road, Titchfield Common, Fareham, Hampshire PO14 4LN. See <a href="/our-location/">how to find the studio</a>.</p><a class="button" href={booking}>Book on Treatwell</a><div class="contact-actions"><a class="contact-action maps-action" href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer">Directions on Google Maps</a><a class="contact-action whatsapp-action" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp Layla</a></div></section>
 <nav aria-label="Other treatments"><h2>Explore more treatments</h2><div class="links">{TREATMENT_PAGES.filter((t) => t.href !== path).map((t) => <a href={t.href}>{t.label}</a>)}</div></nav>
 </div></main>

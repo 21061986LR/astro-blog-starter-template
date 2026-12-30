@@ -56,6 +56,9 @@
     });
   });
   revealServiceChooser();
+  const updateBar = () => document.documentElement.classList.toggle("layla-scrolled", window.scrollY > 88);
+  updateBar();
+  window.addEventListener("scroll", updateBar, {passive:true});
 </script>
 
 <style is:global>
@@ -152,7 +155,7 @@
   .site-nav-panel .menu-section-start { border-top: 1px solid #e5e9eb; margin-top: 4px; border-radius: 0 !important; }
   .site-nav-panel .menu-group > summary > .menu-chevron {
     display: block !important; flex: 0 0 8px; height: 8px; width: 8px; margin: 0 4px 4px;
-    border: solid #647983; border-width: 0 1.5px 1.5px 0; font-size: 0 !important;
+    border: solid #405967; border-width: 0 1.5px 1.5px 0; font-size: 0 !important;
     transform: rotate(45deg); transition: transform .18s ease;
   }
   .site-nav-panel .menu-group[open] > summary > .menu-chevron { transform: rotate(225deg); margin-bottom: 0; }
@@ -225,4 +228,9 @@
     padding: .65rem; margin-top: .45rem; }
   .service-switcher-back > a { background: #fff; color: #1b3a4c !important; border: 1px solid #1b3a4c; }
   .service-switcher-back > a:hover { background: #f0f3f4; }
+  html.layla-scrolled :is(.site-controls,header.top)::before{content:"";position:fixed;inset:0 0 auto;height:68px;background:#1b3a4c;box-shadow:0 2px 10px #142c3a22;z-index:55;pointer-events:none}
+  html.layla-scrolled :is(.site-controls>.home-corner-logo,header.top>.corner-logo){width:48px!important;height:48px!important;top:10px!important}
+  html.layla-scrolled :is(.site-controls>.home-menu,header.top>.menu){top:10px!important}
+  html{scroll-padding-top:72px}
+  .content section[id],.content .service-switcher{scroll-margin-top:12px}
 </style>

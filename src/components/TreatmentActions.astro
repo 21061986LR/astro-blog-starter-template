@@ -1,0 +1,14 @@
+---
+import { BOOKING_URL, WHATSAPP_URL } from "../data/site";
+---
+<div class="treatment-actions">
+  <a href={BOOKING_URL}>Book on Treatwell</a>
+  <a href={WHATSAPP_URL}>WhatsApp Layla</a>
+</div>
+<style>
+  .treatment-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin:1.5rem 0 2rem}
+  .treatment-actions a{display:inline-flex;justify-content:center;align-items:center;min-height:46px;padding:.7rem 1.25rem;border-radius:99px;background:#d2b781;color:#142c3a!important;font-weight:650;text-decoration:none}
+  .treatment-actions a+a{background:#fff;border:1px solid #19394a}
+  .treatment-actions a:hover{text-decoration:underline}
+  @media(max-width:480px){.treatment-actions a{width:100%}}
+</style>

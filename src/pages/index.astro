@@ -60,7 +60,7 @@ const treatments = [
   },
   {
     "name": "Body Treatments",
-    "desc": "Cellulite reduction, ultrasound therapy, Skin Bliss Back Treatment and MONUSpa Hot Oil & Salt Scrub Polish."
+    "desc": "Cellulite treatments, Skin Bliss Back Treatment and MONUSpa Hot Oil & Salt Scrub Polish."
   }
 ];
 
@@ -224,7 +224,7 @@ const schema = {
         --soft: #57606b;
         --silver: #d1d3d4;
         --gold: #b09a6e;
-        --gold-dark: #94804f;
+        --gold-dark: #74592a;
         --mist: #eef1f3;
         --line: #dce2e7;
         --paper: #fcfdfd;
@@ -402,7 +402,7 @@ const schema = {
         font-size: 0.88rem;
         text-align: center;
       }
-      footer.site a { color: var(--gold); }
+      footer.site a { color: #f0dab0; }
       footer.site .social { margin-bottom: 1rem; display: flex; gap: 1.25rem; justify-content: center; }
 
       /* Compact the mobile welcome panel so the booking CTA appears sooner.
@@ -533,7 +533,31 @@ const schema = {
       }
       @media(max-width:360px){.hero .cta-row .btn{width:100%}.rating-link span{display:block}}
       @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style>
+      #treatments{padding-block:2.35rem}
+      #treatments h2{margin-bottom:1.25rem}
+      .collections article{min-width:0;display:flex;flex-direction:column}
+      .collections article p{font-size:1rem;line-height:1.5;margin:.3rem 0 .8rem}
+      .collections article a:first-of-type{margin-top:auto}
+      .collections article:nth-child(2) img{filter:saturate(.74)}
+      .more-services small{display:block;font-size:.94rem;font-weight:400;margin:.25rem 0;color:#415664}
+      .grid-booking{margin:2rem auto 0;justify-content:center;display:flex;flex-wrap:wrap;gap:.65rem}
+      .grid-booking .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px}
+      .grid-booking .question{background:white;border:1px solid #1b3a4c;color:#1b3a4c}
+      #reviews blockquote,#reviews blockquote p{height:auto;max-height:none;display:block;overflow:visible;overflow-wrap:anywhere}
+      #reviews blockquote footer{color:#405461}
+      @media(min-width:860px){
+        .hero,.hero .hero-inner{min-height:clamp(440px,53vh,555px)}
+        .hero .hero-inner{padding-block:3.2rem}
+        .hero .hero-photo{object-position:50% 76%}
+        .collections img{aspect-ratio:2.05}
+      }
+      @media(max-width:859px){
+        .hero .hero-photo{aspect-ratio:1.32;object-position:50% 90%}
+        .hero .hero-inner{padding:1rem .85rem 1.25rem}
+        .hero p.lede{margin:.55rem auto .8rem}
+      }
+      @media(max-width:720px){.grid-booking .btn{flex:1 1 155px;padding:.68rem .65rem}}
+    </style>
   </head>
 
   <body>
@@ -557,7 +581,7 @@ const schema = {
           <p class="salon-name">Forever Young Beauty by Layla</p>
           <h1>Facials, skincare &amp; massage in Fareham</h1>
           <p class="lede">
-            Beauty treatments with Layla at Abshot Country Club in Titchfield Common.
+            Facials, waxing and massage with me at Abshot Country Club in Titchfield Common.
           </p>
           <div class="cta-row">
             <a class="btn btn-primary" href={BOOKING_URL}>Book on Treatwell</a>
@@ -575,8 +599,9 @@ const schema = {
         <h2>Find your treatment</h2>
         <div class="collections">
           <article>
-            <img src="/images/poster3b.jpg" alt="A facial in Layla’s treatment room" loading="lazy" decoding="async" />
+            <img src="/images/hero-layla.jpg" alt="Light therapy facial in my treatment room" loading="lazy" decoding="async" />
             <h3>Facials</h3>
+            <p>Choose CACI for facial toning or dermaplaning for gentle surface exfoliation.</p>
             <a href="/treatments/caci-facials-fareham/">CACI facials</a>
             <a href="/treatments/caci-facials-fareham/#jowl-lift">Jowl Lift</a>
             <a href="/treatments/dermaplaning-fareham/">Dermaplaning</a>
@@ -584,6 +609,7 @@ const schema = {
           <article>
             <img src="/videos/Jet_Plasma_Highlight-poster.jpg" alt="Layla performing Jet Plasma" loading="lazy" decoding="async" />
             <h3>Skin treatments</h3>
+            <p>Explore options for uneven texture, acne scarring and fine lines.</p>
             <a href="/treatments/jet-plasma-fareham/">Jet Plasma</a>
             <a href="/treatments/microneedling-fareham/">Microneedling</a>
             <a href="/skin-concerns/acne-scarring-fareham/">Acne scars &amp; skin texture</a>
@@ -591,15 +617,20 @@ const schema = {
           <article>
             <img src="/images/room-wide.jpg" alt="Layla’s private treatment room at Abshot Country Club" loading="lazy" decoding="async" />
             <h3>Massage</h3>
+            <p>Unwind with a Swedish massage or focus on tight muscles with deep tissue work.</p>
             <a href="/treatments/massage-fareham/">All massage options</a>
             <a href="/treatments/massage-fareham/#sports-massage">Sports massage</a>
             <a href="/treatments/pregnancy-massage-fareham/">Pregnancy massage</a>
           </article>
         </div>
         <div class="more-services">
-          <a href="/treatments/waxing-fareham/">Waxing</a>
-          <a href="/treatments/brows-lashes-fareham/">Brows &amp; lashes</a>
-          <a href="/treatments/body-treatments-fareham/">Body treatments</a>
+          <a href="/treatments/waxing-fareham/"><span>Waxing<small>Face, body and intimate waxing</small></span></a>
+          <a href="/treatments/brows-lashes-fareham/"><span>Brows &amp; lashes<small>Brow shaping and lash or brow tinting</small></span></a>
+          <a href="/treatments/body-treatments-fareham/"><span>Body treatments<small>Back care, salt scrubs and cellulite treatments</small></span></a>
+        </div>
+        <div class="cta-row grid-booking">
+          <a class="btn btn-primary" href={BOOKING_URL}>Book on Treatwell</a>
+          <a class="btn question" href={WHATSAPP_URL}>WhatsApp Layla</a>
         </div>
       </div>
     </section>
@@ -621,7 +652,7 @@ const schema = {
       <div class="wrap">
         <p class="eyebrow">What clients say</p>
         <span class="star-mark" aria-hidden="true">★★★★★</span>
-        <h2>Rated 5.0 from over 500 Treatwell reviews</h2>
+        <h2>Reviews from Treatwell and Google</h2>
         <div class="reviews">
           {
             reviews.map((r) => (
@@ -707,19 +738,19 @@ const schema = {
       <div class="wrap">
         <p class="eyebrow">New here?</p>
         <h2 id="first-visit-heading">Your first visit to Layla's beauty studio</h2>
-        <p>Never visited before? Here's how to make your first appointment easy.</p>
+        <p>My studio is in Titchfield Common, near Fareham, Locks Heath, Park Gate, Whiteley and Warsash. Coming from Portsmouth or Southampton? <a href="/our-location/">See directions and parking at Abshot Country Club</a>.</p>
         <div class="first-visit-steps">
           <div>
             <h3>1. Pick your treatment</h3>
-            <p>Explore facials, skincare, waxing and massage here, then check the current menu, prices and appointments on <a href={BOOKING_URL}>Treatwell</a>. If you're unsure which treatment to choose, <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">ask Layla on WhatsApp</a>.</p>
+            <p>Explore facials, skincare, waxing and massage here, then check the current menu, prices and appointments on <a href={BOOKING_URL}>Treatwell</a>. If you're unsure which treatment to choose, <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">ask me on WhatsApp</a>.</p>
           </div>
           <div>
             <h3>2. Find the studio</h3>
-            <p>We're inside Abshot Country Club on Little Abshot Road in Titchfield Common. There's free customer parking; leave a few extra minutes to find the treatment room on your first visit. <a href="/our-location/">See the photos and directions</a>.</p>
+            <p>You’ll find me inside Abshot Country Club on Little Abshot Road in Titchfield Common. There's free customer parking; leave a few extra minutes to find the treatment room on your first visit. <a href="/our-location/">See the photos and directions</a>.</p>
           </div>
           <div>
             <h3>3. Feel at ease</h3>
-            <p>It's fine to ask questions. Tell Layla about any relevant skin concerns, sensitivities or health considerations so you can discuss treatment suitability and aftercare together.</p>
+            <p>It's fine to ask questions. Tell me about any relevant skin concerns, sensitivities or health considerations so you can discuss treatment suitability and aftercare together.</p>
           </div>
         </div>
       </div>
