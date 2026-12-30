@@ -6,9 +6,16 @@
       const isOpen = menu.hasAttribute("open");
       menu.querySelector(":scope > summary")?.setAttribute("aria-label", isOpen ? "Close site menu" : "Open site menu");
       if (!isOpen) menu.querySelectorAll("details.menu-group[open]").forEach(function (group) { group.removeAttribute("open"); });
+      else if (!menu.querySelector("details.menu-group[open]")) menu.querySelector('details.menu-group[data-current-group="true"]')?.setAttribute("open", "");
     }
     menu.addEventListener("toggle", syncMenuState);
     syncMenuState();
+    menu.querySelectorAll("details.menu-group").forEach(function (group) {
+      group.addEventListener("toggle", function () {
+        if (!group.open) return;
+        menu.querySelectorAll("details.menu-group[open]").forEach(function (other) { if (other !== group) other.removeAttribute("open"); });
+      });
+    });
     menu.querySelectorAll("nav a").forEach(function (link) {
       link.addEventListener("click", function () {
         menu.removeAttribute("open");
@@ -174,4 +181,18 @@
   @media (prefers-reduced-motion: reduce) {
     .site-nav-panel .menu-chevron { transition: none; }
   }
+  /* Quick links between related treatments. */
+  .service-switcher { margin: 0 0 1.5rem; padding: .85rem 1rem; border: 1px solid #dce4e7;
+    border-radius: 12px; background: #fff; scroll-margin-top: 88px; }
+  .service-switcher p { margin: 0 0 .5rem; color: #1b3a4c; font-weight: 700; font-size: .94rem; }
+  .service-switcher .service-switcher-links { display: flex; flex-wrap: wrap; gap: .4rem; }
+  .service-switcher .service-switcher-links > a { display: inline-flex; align-items: center; min-height: 44px;
+    padding: .4rem .7rem; box-sizing: border-box; border: 1px solid #d7dfe3; border-radius: 7px;
+    background: #f4f6f6; color: #1b3a4c; text-decoration: none; font-weight: 600; font-size: .88rem; }
+  .service-switcher .service-switcher-links > a:hover { background: #e6ecee; }
+  .service-switcher .service-switcher-links > a:focus-visible, .service-switcher-back a:focus-visible {
+    outline: 2px solid #94804f; outline-offset: 2px; }
+  .service-switcher-back { margin-top: .7rem; }
+  .service-switcher-back a { color: #1b3a4c; font-weight: 600; font-size: .9rem; display: inline-flex; align-items: center; min-height: 44px; }
+  .content section[id] { scroll-margin-top: 88px; }
 </style>
