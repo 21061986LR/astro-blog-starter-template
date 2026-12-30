@@ -191,6 +191,7 @@ const schema = {
     <link rel="icon" type="image/svg+xml" sizes="any" href="/images/fyb-header-logo.svg" />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preload" as="image" href="/images/layla-facial-treatment.webp" fetchpriority="high" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={`${business.url}/`} />
@@ -563,6 +564,8 @@ const schema = {
       .hero .price-guide{margin:.55rem 0 .1rem;color:#f4ede0;font-size:.93rem}
       .personal img{object-position:50% 4%;aspect-ratio:1/1;filter:brightness(1.16) saturate(.8)}
       @media(min-width:1120px){.hero,.hero .hero-inner{min-height:clamp(410px,47vh,490px)}.hero .hero-inner{padding-block:2rem}.hero .hero-photo{object-position:50% 78%}}
+      /* Keep the fixed round logo clear of the salon name until the wide desktop navigation takes over. */
+      @media(min-width:860px) and (max-width:1119px){.hero .hero-inner{padding-top:105px!important;padding-bottom:2rem!important}}
     </style>
   </head>
 
@@ -607,7 +610,7 @@ const schema = {
         <h2>Find your treatment</h2>
         <div class="collections">
           <article>
-            <img src="/images/facial-hands.webp" alt="Gentle facial massage during a treatment" loading="lazy" decoding="async" />
+            <img src="/images/facial-hands.webp" alt="Gentle facial massage during a treatment" loading="lazy" fetchpriority="low" decoding="async" />
             <h3>Facials</h3>
             <p>Choose CACI for facial toning or dermaplaning for gentle surface exfoliation.</p>
             <a href="/treatments/caci-facials-fareham/">CACI facials</a>
@@ -615,7 +618,7 @@ const schema = {
             <a href="/treatments/dermaplaning-fareham/">Dermaplaning</a>
           </article>
           <article>
-            <img src="/videos/Jet_Plasma_Highlight-poster.jpg" alt="Layla performing Jet Plasma" loading="lazy" decoding="async" />
+            <img src="/videos/Jet_Plasma_Highlight-poster.jpg" alt="Layla performing Jet Plasma" loading="lazy" fetchpriority="low" decoding="async" />
             <h3>Skin treatments</h3>
             <p>Explore options for uneven texture, acne scarring and fine lines.</p>
             <a href="/treatments/jet-plasma-fareham/">Jet Plasma</a>
@@ -623,7 +626,7 @@ const schema = {
             <a href="/skin-concerns/acne-scarring-fareham/">Acne scars &amp; skin texture</a>
           </article>
           <article>
-            <img src="/images/back-massage.webp" alt="Hands-on back massage in the treatment room" loading="lazy" decoding="async" />
+            <img src="/images/back-massage.webp" alt="Hands-on back massage in the treatment room" loading="lazy" fetchpriority="low" decoding="async" />
             <h3>Massage</h3>
             <p>Unwind with a Swedish massage or focus on tight muscles with deep tissue work.</p>
             <a href="/treatments/massage-fareham/">All massage options</a>
@@ -645,7 +648,7 @@ const schema = {
 
     <section id="beauty-services" aria-labelledby="meet-layla-heading">
       <div class="wrap personal">
-        <img src="/images/hero-layla.jpg" alt="Layla caring for a client during a light therapy facial" loading="lazy" width="720" height="1280" />
+        <img src="/images/hero-layla.jpg" alt="Layla caring for a client during a light therapy facial" loading="lazy" fetchpriority="low" width="720" height="1280" />
         <div>
           <h2 id="meet-layla-heading">Hello, I’m Layla</h2>
           <p>When you come to my treatment room at Abshot Country Club, it’s just you and me. We’ll talk about what you’d like from your visit, whether that’s help choosing a facial or simply an hour to unwind.</p>
@@ -695,35 +698,35 @@ const schema = {
         <div class="reels">
           <video
             src="/videos/Jet_Plasma_Highlight.mp4"
-            poster="/videos/Jet_Plasma_Highlight-poster.jpg"
+            data-poster="/videos/Jet_Plasma_Highlight-poster.jpg"
             controls
             preload="none"
             playsinline
             aria-label="Jet Plasma facial treatment"></video>
           <video
             src="/videos/Microneedling_Highlight.mp4"
-            poster="/videos/Microneedling_Highlight-poster.jpg"
+            data-poster="/videos/Microneedling_Highlight-poster.jpg"
             controls
             preload="none"
             playsinline
             aria-label="Microneedling facial treatment"></video>
           <video
             src="/videos/reel1.mp4"
-            poster="/images/poster1b.jpg"
+            data-poster="/images/poster1b.jpg"
             controls
             preload="none"
             playsinline
             aria-label="LED light therapy treatment"></video>
           <video
             src="/videos/reel2.mp4"
-            poster="/images/poster2b.jpg"
+            data-poster="/images/poster2b.jpg"
             controls
             preload="none"
             playsinline
             aria-label="Advanced skin treatment"></video>
           <video
             src="/videos/reel3.mp4"
-            poster="/images/poster3b.jpg"
+            data-poster="/images/poster3b.jpg"
             controls
             preload="none"
             playsinline
@@ -776,7 +779,7 @@ const schema = {
               <img
                 src="/images/entrance-wide.jpg"
                 alt="Entrance at Abshot Country Club, Titchfield Common"
-                loading="lazy"
+                loading="lazy" fetchpriority="low"
                 width="720"
                 height="405"
               />
@@ -789,7 +792,7 @@ const schema = {
               <img
                 src="/images/room-wide.jpg"
                 alt="Private treatment room at Forever Young Beauty by Layla"
-                loading="lazy"
+                loading="lazy" fetchpriority="low"
                 width="720"
                 height="405"
               />
@@ -835,7 +838,7 @@ const schema = {
             class="map-embed"
             title="Map showing Forever Young Beauty by Layla at Abshot Country Club, Fareham"
             src="https://www.google.com/maps?q=Forever+Young+Beauty+By+Layla,+Abshot+Country+Club,+Little+Abshot+Rd,+Fareham+PO14+4LN&output=embed"
-            loading="lazy"
+            loading="lazy" fetchpriority="low"
             referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
       </div>
@@ -934,6 +937,33 @@ const schema = {
           if (footer) sizes.observe(footer);
         }
         syncBar();
+      })();
+    </script>
+    <script is:inline>
+      // Posters can compete with the hero even when the video itself uses preload="none".
+      // Fetch them as the player approaches the viewport; native controls and source remain usable.
+      (function () {
+        var videos = Array.from(document.querySelectorAll("#fresh video[data-poster]"));
+        function loadPoster(video) {
+          if (!video.dataset.poster) return;
+          video.poster = video.dataset.poster;
+          delete video.dataset.poster;
+        }
+        if (!("IntersectionObserver" in window)) {
+          videos.forEach(loadPoster);
+          return;
+        }
+        var observer = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (!entry.isIntersecting) return;
+            loadPoster(entry.target);
+            observer.unobserve(entry.target);
+          });
+        }, {rootMargin: "240px"});
+        videos.forEach(function(video) {
+          observer.observe(video);
+          video.addEventListener("focus", function() { loadPoster(video); observer.unobserve(video); }, {once:true});
+        });
       })();
     </script>
   <SiteMenuBehaviour />
