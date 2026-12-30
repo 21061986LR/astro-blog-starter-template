@@ -1,6 +1,9 @@
 ---
+import TreatmentActions from "../../components/TreatmentActions.astro";
+import "../../styles/treatment-editorial.css";
 import SiteMenuBehaviour from "../../components/SiteMenuBehaviour.astro";
 import SiteNavigation from "../../components/SiteNavigation.astro";
+import DesktopNav from "../../components/DesktopNav.astro";
 import { TREATMENT_PAGES, PROVIDER, DIRECTIONS_URL, BOOKING_URL, WHATSAPP_URL } from "../../data/site";
 const path = "/treatments/brows-lashes-fareham/";
 const title = "Eyebrow Waxing, Brow & Lash Tinting in Fareham | Layla";
@@ -23,31 +26,36 @@ const schema = {
 <head>
     <link rel="icon" type="image/svg+xml" sizes="any" href="/images/fyb-header-logo.svg" /><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={canonical}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:type" content="website"/><script type="application/ld+json" set:html={JSON.stringify(schema)} /></head>
 <body>
+<DesktopNav />
 <header class="top"><a class="brand" href="/" aria-label="Forever Young Beauty homepage"><strong>Forever Young Beauty</strong><span>by Layla</span></a><a class="corner-logo" href="/" aria-label="Return to homepage"><img src="/images/fyb-wordmark-1.png" alt="Forever Young Beauty logo" width="62" height="62" loading="eager" /></a><details class="menu"><summary aria-label="Open site menu"><span class="hamburger" aria-hidden="true">☰</span></summary><SiteNavigation currentPath={path} /></details></header>
 <main>
-  <section class="hero">
+  <section class="hero treatment-cover" data-family="brows-lashes">
     <div class="inner">
-      <p class="eyebrow">Forever Young Beauty by Layla · Titchfield Common</p>
+      <p class="eyebrow">Brows &amp; lashes · Abshot Country Club</p>
       <h1>Eyebrow Waxing, Brow and Lash Tinting in Fareham</h1>
       <p class="lead">I offer eyebrow waxing and shaping, brow tinting and eyelash tinting at Abshot Country Club, near Fareham and Locks Heath.</p>
-      <a class="button" href={booking}>See availability on Treatwell</a>
+      <div class="hero-actions"><a class="button" href={BOOKING_URL}>Book on Treatwell</a><a class="button chat" href={WHATSAPP_URL}>WhatsApp Layla</a></div>
+<p class="price-guide">See live prices and available times on Treatwell.</p>
     </div>
   </section>
   <div class="content">
-    <section>
+<details id="brow-lash-options" class="service-switcher"><summary>Other brow and lash treatments</summary><div class="service-switcher-links"><a href="#brow-shaping">Eyebrow Waxing &amp; Shaping</a><a href="#brow-lash-tinting">Brow &amp; Lash Tinting</a></div></details>
+
+    <section id="brow-shaping">
       <h2>Eyebrow waxing and shaping</h2>
       <p>If you like your current shape and just want stray hairs tidied up, tell me before we start. If you’d like to change the shape, we can talk through how much of the arch and thickness you want to keep.</p>
-    </section>
-    <section>
+    <p class="service-switcher-back"><a href="#brow-lash-options">Back to brow and lash treatments</a></p></section>
+    <section id="brow-lash-tinting">
       <h2>Eyebrow and eyelash tinting</h2>
       <p>Brow and lash tinting can help define the appearance of your natural brows and lashes. Ask Layla about the options available and any patch-testing or preparation requirements before booking.</p>
-    </section>
+    <p class="service-switcher-back"><a href="#brow-lash-options">Back to brow and lash treatments</a></p></section>
     <section>
       <h2>Not sure which treatment to choose?</h2>
       <p>Waxing changes the outline of your brows. Tinting adds colour to the hairs. If you’re happy with the shape but your brows look faint, ask about a tint. For help choosing, <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">send Layla a question on WhatsApp</a>. Treatwell shows the current services, suitability information, prices and available appointments.</p>
       <p>Looking for leg, bikini, Brazilian, Hollywood or other waxing instead? Visit the separate <a href="/treatments/waxing-fareham/">women's and men's waxing page</a>.</p>
     </section>
-    <section>
+    <TreatmentActions />
+<section>
       <h2>Brow and lash treatments near Locks Heath and Whiteley</h2>
       <p>Forever Young Beauty by Layla is based at Abshot Country Club, Little Abshot Road, Titchfield Common, Fareham PO14 4LN. There is free customer parking; <a href="/our-location/">see directions and information for your first visit</a>.</p>
     </section>

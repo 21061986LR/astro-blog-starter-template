@@ -35,6 +35,7 @@ export const NAV_LINKS = [
   { href: "/treatments/brows-lashes-fareham/", label: "Brows & Lashes" },
   { href: "/treatments/massage-fareham/", label: "Massage" },
   { href: "/treatments/pregnancy-massage-fareham/", label: "Pregnancy Massage" },
+  { href: "/treatments/body-treatments-fareham/", label: "Body Treatments" },
   { href: "/our-location/", label: "Our Location" },
   { href: "/links/", label: "Links" },
   { href: "/#reviews", label: "Reviews" },
@@ -51,6 +52,7 @@ export const TREATMENT_PAGES = [
   { href: "/treatments/brows-lashes-fareham/", label: "Brows & Lashes in Fareham" },
   { href: "/treatments/massage-fareham/", label: "Massage in Fareham" },
   { href: "/treatments/pregnancy-massage-fareham/", label: "Pregnancy Massage in Fareham" },
+  { href: "/treatments/body-treatments-fareham/", label: "Body Treatments in Fareham" },
 ];
 
 // Links the Service schema on each treatment page to the business on the homepage.

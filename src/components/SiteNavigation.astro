@@ -5,46 +5,26 @@ interface Props {
   currentPath?: string;
 }
 const { currentPath = "/" } = Astro.props;
-// Keep treatment page URLs and group by what customers are looking for.
-// Massage is a single direct link: its page covers all types including pregnancy.
-type MenuEntry =
-  | { title: string; links: { href: string; label: string }[] }
-  | { title: string; href: string };
-const treatmentGroups: MenuEntry[] = [
-  { title: "Face Treatments", links: [
-    { href: "/treatments/caci-facials-fareham/", label: "CACI Facials & Jowl Lift" },
-    { href: "/treatments/dermaplaning-fareham/", label: "Dermaplaning" },
-  ] },
-  { title: "Skin Treatments", links: [
-    { href: "/treatments/microneedling-fareham/", label: "Microneedling" },
-    { href: "/treatments/jet-plasma-fareham/", label: "Jet Plasma" },
-    { href: "/skin-concerns/acne-scarring-fareham/", label: "Acne Scarring & Skin Texture" },
-  ] },
-  { title: "Massage Treatments", href: "/treatments/massage-fareham/" },
-  { title: "Waxing", href: "/treatments/waxing-fareham/" },
-  { title: "Brows & Lashes", href: "/treatments/brows-lashes-fareham/" },
-];
+// Display treatment categories consistently; fragment links lead to real sections.
+import { treatmentGroups } from "../data/treatmentGroups";
 const visitLinks = NAV_LINKS.filter((link) =>
   ["/our-location/", "/#find-us", "/links/"].includes(link.href)
 );
 ---
-<nav aria-label="Site navigation">
+<nav class="site-nav-panel" aria-label="Site navigation">
+  <div class="menu-panel-scroll">
   <a href="/" aria-current={currentPath === "/" ? "page" : undefined}>Home</a>
   {treatmentGroups.map((group) => (
-    "href" in group ? (
-      <a href={group.href} aria-current={currentPath === group.href ? "page" : undefined}>{group.title}</a>
-    ) : (
-      <details class="menu-group">
-        <summary>{group.title} <span class="menu-chevron" aria-hidden="true">⌄</span></summary>
-        <div class="menu-group-links">
-          {group.links.map((link) => (
-            <a href={link.href} aria-current={currentPath === link.href ? "page" : undefined}>{link.label}</a>
-          ))}
-        </div>
-      </details>
-    )
+    <details class="menu-group" data-current-group={group.links.some(link => link.href.split("#")[0] === currentPath) ? "true" : undefined}>
+      <summary>{group.title} <span class="menu-chevron" aria-hidden="true">⌄</span></summary>
+      <div class="menu-group-links">
+        {group.links.map((link) => (
+          <a href={link.href} aria-current={currentPath === link.href ? "page" : undefined}>{link.label}</a>
+        ))}
+      </div>
+    </details>
   ))}
-  <a href="/#reviews">Client reviews</a>
+  <a class="menu-section-start" href="/#reviews">Client reviews</a>
   <details class="menu-group">
     <summary>Visit &amp; contact <span class="menu-chevron" aria-hidden="true">⌄</span></summary>
     <div class="menu-group-links">
@@ -55,5 +35,6 @@ const visitLinks = NAV_LINKS.filter((link) =>
     </div>
   </details>
   {currentPath !== "/links/" && <a href="/all-my-links/">All My Links</a>}
-  <a class="menu-book" href={BOOKING_URL}>Book on Treatwell</a>
+  </div>
+  <div class="menu-panel-footer"><a class="menu-book" href={BOOKING_URL}>Book on Treatwell</a></div>
 </nav>
