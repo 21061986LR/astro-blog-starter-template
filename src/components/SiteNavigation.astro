@@ -28,7 +28,8 @@ const visitLinks = NAV_LINKS.filter((link) =>
   ["/our-location/", "/#find-us", "/links/"].includes(link.href)
 );
 ---
-<nav aria-label="Site navigation">
+<nav class="site-nav-panel" aria-label="Site navigation">
+  <div class="menu-panel-scroll">
   <a href="/" aria-current={currentPath === "/" ? "page" : undefined}>Home</a>
   {treatmentGroups.map((group) => (
     "href" in group ? (
@@ -44,7 +45,7 @@ const visitLinks = NAV_LINKS.filter((link) =>
       </details>
     )
   ))}
-  <a href="/#reviews">Client reviews</a>
+  <a class="menu-section-start" href="/#reviews">Client reviews</a>
   <details class="menu-group">
     <summary>Visit &amp; contact <span class="menu-chevron" aria-hidden="true">⌄</span></summary>
     <div class="menu-group-links">
@@ -55,5 +56,6 @@ const visitLinks = NAV_LINKS.filter((link) =>
     </div>
   </details>
   {currentPath !== "/links/" && <a href="/all-my-links/">All My Links</a>}
-  <a class="menu-book" href={BOOKING_URL}>Book on Treatwell</a>
+  </div>
+  <div class="menu-panel-footer"><a class="menu-book" href={BOOKING_URL}>Book on Treatwell</a></div>
 </nav>
