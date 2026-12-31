@@ -54,4 +54,10 @@ a.button{display:inline-flex;align-items:center;justify-content:center;min-heigh
 .contact-actions a.maps-action:hover,.contact-actions a.maps-action:focus-visible{background:#31576a!important;color:#fff!important}
 .contact-actions a.whatsapp-action:hover,.contact-actions a.whatsapp-action:focus-visible{background:#f8f9fa!important;color:#1b3a4c!important}
 @media(max-width:560px){.contact-actions{flex-direction:column}.contact-actions a.contact-action{width:100%}}
+/* Keep both booking and messaging within reach on short phones. */
+@media (max-width: 420px) and (max-height: 700px) {
+  main .hero.treatment-cover { display: flex; flex-direction: column; }
+  main .hero.treatment-cover .cover-photo { order: 2; width: 100%; }
+  main .hero.treatment-cover .inner { width: 100%; }
+}
 </style>

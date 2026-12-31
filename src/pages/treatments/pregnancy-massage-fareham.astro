@@ -6,8 +6,8 @@ import SiteNavigation from "../../components/SiteNavigation.astro";
 import DesktopNav from "../../components/DesktopNav.astro";
 import { TREATMENT_PAGES, PROVIDER, DIRECTIONS_URL, BOOKING_URL, WHATSAPP_URL } from "../../data/site";
 const path = "/treatments/pregnancy-massage-fareham/";
-const title = "Pregnancy Massage in Fareham & Locks Heath | Layla";
-const description = "Book pregnancy massage with Layla at Abshot Country Club near Fareham and Locks Heath. Adapted to your comfort; check suitability and availability on Treatwell.";
+const title = "Pregnancy Massage in Fareham near Locks Heath | Layla";
+const description = "Pregnancy massage in a private room at Abshot Country Club, near Fareham and Locks Heath. Free parking. See times on Treatwell or WhatsApp Layla before booking.";
 const canonical = "https://foreveryoungbeautybylayla.co.uk/treatments/pregnancy-massage-fareham/";
 const booking = BOOKING_URL;
 const schema = {
@@ -33,13 +33,12 @@ const schema = {
 <body>
 <DesktopNav />
 <header class="top"><a class="brand" href="/" aria-label="Forever Young Beauty homepage"><strong>Forever Young Beauty</strong><span>by Layla</span></a><a class="corner-logo" href="/" aria-label="Return to homepage"><img src="/images/fyb-wordmark-1.png" alt="Forever Young Beauty logo" width="62" height="62" loading="eager" /></a><details class="menu"><summary aria-label="Open site menu"><span class="hamburger" aria-hidden="true">☰</span></summary><SiteNavigation currentPath={path} /></details></header>
-<main><section class="hero treatment-cover" data-family="pregnancy-massage"><div class="inner"><p class="eyebrow">Pregnancy massage · Abshot Country Club</p><h1>Pregnancy Massage in Fareham</h1><p class="lead">A calm, adapted massage treatment with Layla in a private treatment room at Abshot Country Club, Titchfield Common.</p><div class="hero-actions"><a class="button" href={BOOKING_URL}>Book on Treatwell</a><a class="button chat" href={WHATSAPP_URL}>WhatsApp Layla</a></div>
+<main><section class="hero treatment-cover" data-family="pregnancy-massage"><div class="inner"><p class="eyebrow">Pregnancy massage · Abshot Country Club</p><h1>Pregnancy Massage in Fareham</h1><p class="lead">I’ll adapt your massage around your comfort in my private room at Abshot Country Club, Titchfield Common. There’s free parking at the club.</p><div class="hero-actions"><a class="button" href={BOOKING_URL}>Book on Treatwell</a><a class="button chat" href={WHATSAPP_URL}>WhatsApp Layla</a></div>
 <p class="price-guide">See live prices and available times on Treatwell.</p></div></section>
 <div class="content">
 <details class="service-switcher"><summary>Other massage treatments</summary><div class="service-switcher-links"><a href="/treatments/massage-fareham/">All Massage Options</a><a href="/treatments/massage-fareham/#swedish-aromatherapy">Swedish &amp; Aromatherapy</a><a href="/treatments/massage-fareham/#deep-tissue">Deep Tissue</a><a href="/treatments/massage-fareham/#sports-massage">Sports Massage</a><a href="/treatments/massage-fareham/#lymphatic-drainage">Lymphatic Drainage</a></div></details>
 
-<section><h2>Massage adapted for pregnancy</h2><p>Pregnancy massage is adapted around comfort, positioning and your individual circumstances. Let Layla know your stage of pregnancy and any relevant health concerns before treatment so suitability and positioning can be discussed.</p></section>
-<section><h2>A calm, private setting</h2><p>Appointments take place in Layla’s private treatment room at Abshot Country Club. The aim is to provide a relaxed setting where pressure, comfort and focus areas can be discussed before the massage begins.</p></section>
+<section><h2>How to book your pregnancy massage</h2><p>Open <a href={BOOKING_URL}>my Treatwell menu</a> and look for Pregnancy Massage to see the price, appointment length and available times.</p><p>If you’d like to discuss positioning or pressure first, <a href={WHATSAPP_URL}>message me on WhatsApp</a>. Let me know how far along you are and mention any relevant health concerns before your appointment.</p></section>
 <section><h2>What can I discuss before booking?</h2><p>If you have a health condition, pregnancy complication, recent change in symptoms or advice from a midwife or doctor that may affect massage, mention this before the appointment. Layla can explain the treatment she offers, but medical concerns should be discussed with an appropriate healthcare professional.</p></section>
 <section><h2>Comfort and positioning during your appointment</h2><p>Comfort, positioning and pressure should be discussed before the massage begins and adjusted to your circumstances. Tell Layla if anything feels uncomfortable or if you need to change position. If you have concerns about your pregnancy or have been advised to avoid certain treatments, seek guidance from your midwife or healthcare professional before booking.</p><p>For an overview of Layla's other options, see the <a href="/treatments/massage-fareham/">massage treatments page</a>. You can also <a href="/our-location/">check the salon location and directions</a> before your visit.</p></section>
 <TreatmentActions />
