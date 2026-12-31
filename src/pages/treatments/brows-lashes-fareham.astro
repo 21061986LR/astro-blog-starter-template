@@ -1,4 +1,6 @@
 ---
+import TreatmentBreadcrumb from "../../components/TreatmentBreadcrumb.astro";
+import QuickBooking from "../../components/QuickBooking.astro";
 import TreatmentActions from "../../components/TreatmentActions.astro";
 import "../../styles/treatment-editorial.css";
 import SiteMenuBehaviour from "../../components/SiteMenuBehaviour.astro";
@@ -24,31 +26,33 @@ const schema = {
 <!doctype html>
 <html lang="en-GB">
 <head>
-    <link rel="icon" type="image/svg+xml" sizes="any" href="/images/fyb-header-logo.svg" /><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={canonical}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:type" content="website"/><script type="application/ld+json" set:html={JSON.stringify(schema)} /></head>
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/images/fyb-header-logo.svg" /><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={canonical}/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:type" content="website"/><script type="application/ld+json" set:html={JSON.stringify(schema)} /><meta property="og:image" content="https://foreveryoungbeautybylayla.co.uk/images/layla-salon.webp" />
+</head>
 <body>
 <DesktopNav />
 <header class="top"><a class="brand" href="/" aria-label="Forever Young Beauty homepage"><strong>Forever Young Beauty</strong><span>by Layla</span></a><a class="corner-logo" href="/" aria-label="Return to homepage"><img src="/images/fyb-wordmark-1.png" alt="Forever Young Beauty logo" width="62" height="62" loading="eager" /></a><details class="menu"><summary aria-label="Open site menu"><span class="hamburger" aria-hidden="true">☰</span></summary><SiteNavigation currentPath={path} /></details></header>
-<main>
+<main><TreatmentBreadcrumb name="Eyebrow Waxing, Brow and Lash Tinting in Fareham" path={path} />
   <section class="hero treatment-cover" data-family="brows-lashes">
     <div class="inner">
       <p class="eyebrow">Brows &amp; lashes · Abshot Country Club</p>
       <h1>Eyebrow Waxing, Brow and Lash Tinting in Fareham</h1>
       <p class="lead">I offer eyebrow waxing and shaping, brow tinting and eyelash tinting at Abshot Country Club, near Fareham and Locks Heath.</p>
       <div class="hero-actions"><a class="button" href={BOOKING_URL}>Book on Treatwell</a><a class="button chat" href={WHATSAPP_URL}>WhatsApp Layla</a></div>
-<p class="price-guide">See live prices and available times on Treatwell.</p>
+<p class="price-guide">Look for Eyebrow Waxing, Eyebrow &amp; Eyelash Tinting or Patch Test. See live prices and times.</p><p class="salon-rating"><span aria-hidden="true">★★★★★</span> 5.0 on Treatwell · 500+ reviews</p>
     </div>
   </section>
   <div class="content">
-<details id="brow-lash-options" class="service-switcher"><summary>Other brow and lash treatments</summary><div class="service-switcher-links"><a href="#brow-shaping">Eyebrow Waxing &amp; Shaping</a><a href="#brow-lash-tinting">Brow &amp; Lash Tinting</a></div></details>
+
 
     <section id="brow-shaping">
       <h2>Eyebrow waxing and shaping</h2>
-      <p>If you like your current shape and just want stray hairs tidied up, tell me before we start. If you’d like to change the shape, we can talk through how much of the arch and thickness you want to keep.</p>
+      <p>If you like your current shape and just want stray hairs tidied up, tell me before we start. If you’d like to change the shape, we can talk through how much of the arch and thickness you want to keep.</p><p>See <a href={BOOKING_URL + '#serviceDetails=TR982282'}>Eyebrow Waxing</a> on Treatwell.</p>
     <p class="service-switcher-back"><a href="#brow-lash-options">Back to brow and lash treatments</a></p></section>
+<details id="brow-lash-options" class="service-switcher"><summary>Other brow and lash treatments</summary><div class="service-switcher-links"><a href="#brow-shaping">Eyebrow Waxing &amp; Shaping</a><a href="#brow-lash-tinting">Brow &amp; Lash Tinting</a></div></details>
     <section id="brow-lash-tinting">
       <h2>Eyebrow and eyelash tinting</h2>
-      <p>Tinting adds colour to your natural brow hairs or lashes. For either option, look for <strong>Eyebrow &amp; Eyelash Tinting</strong> on my Treatwell menu.</p>
-      <p>You can <a href={BOOKING_URL}>book a Patch Test on Treatwell</a>. If you’re unsure whether you need one or how far ahead to book it, <a href={WHATSAPP_URL}>message me on WhatsApp</a>.</p>
+      <p>Tinting adds colour to your natural brow hairs or lashes. For either option, look for <a href={BOOKING_URL + '#serviceDetails=TR982280'}>Eyebrow &amp; Eyelash Tinting</a> on my Treatwell menu.</p>
+      <p>Treatwell asks for a patch test at least 48 hours before tinting. You can <a href={BOOKING_URL}>book a Patch Test on Treatwell</a>. If you’re unsure whether you need one or how far ahead to book it, <a href={WHATSAPP_URL}>message me on WhatsApp</a>.</p>
     <p class="service-switcher-back"><a href="#brow-lash-options">Back to brow and lash treatments</a></p></section>
     <section>
       <h2>Not sure which treatment to choose?</h2>
@@ -70,7 +74,7 @@ const schema = {
       <p>All current prices and available appointments are on <a href={booking}>my Treatwell booking page</a>.</p>
     </section>
     <section class="trust"><h2>Brows and lashes client reviews</h2><blockquote><p>“Layla always provides a careful, thorough tinting experience with good results.”</p><footer>Pat · Eyebrow &amp; Eyelash Tinting · Treatwell verified review</footer></blockquote><blockquote><p>“Great treatment and work, I love how it looks every time!”</p><footer>Allison · Eyebrow &amp; Eyelash Tinting · Treatwell verified review</footer></blockquote><blockquote><p>“Layla did a great job or making my eyebrows look really natural. This is the most relaxing eyebrow and eyelash tint I’ve ever had! Thank you :)”</p><footer>Katie · Eyebrow &amp; Eyelash Tinting · Treatwell verified review</footer></blockquote><p><a href="https://www.treatwell.co.uk/place/forever-young-beauty-by-layla/#reviews" target="_blank" rel="noopener noreferrer">Read verified Treatwell reviews</a></p></section>
-    <section class="contact">
+    <figure class="studio-view"><img src="/images/layla-salon.webp" alt="Layla in the studio" loading="lazy" /></figure><section class="contact">
       <h2>Ready to book your brow or lash appointment?</h2>
       <p>Explore the current brow and lash treatments and appointment times on Treatwell, or ask me a question first.</p>
       <a class="button" href={booking}>Book on Treatwell</a>
@@ -82,6 +86,7 @@ const schema = {
     </nav>
   </div>
 </main>
+<QuickBooking />
 <footer><a href="/">Forever Young Beauty by Layla</a> · Titchfield Common, Fareham</footer>
 <SiteMenuBehaviour />
 <script src="/booking-tracking.js" defer></script>

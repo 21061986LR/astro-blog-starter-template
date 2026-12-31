@@ -49,6 +49,6 @@ export default defineConfig({
  site: "https://foreveryoungbeautybylayla.co.uk",
  output: "static",
  compressHTML: true,
- integrations: [sitemap({ filter: (page) => !page.includes("/review") })],
+ integrations: [sitemap({ filter: (page) => !page.includes("/review") && !page.includes("/all-my-links/") })],
  vite: { plugins: [headerLogoPlugin()] },
 });

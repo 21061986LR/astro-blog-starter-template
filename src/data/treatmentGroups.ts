@@ -1,7 +1,8 @@
 export const treatmentGroups = [
   {
-    "title": "Face Treatments",
-    "links": [
+    "title": "Facials & Skin", "links": [
+      {"href":"/treatments/facials-fareham/","label":"Compare facials & LED"},
+      {"href":"/treatments/chemical-peels-fareham/","label":"Chemical Peels & BioRePeel"},
       {
         "href": "/treatments/caci-facials-fareham/",
         "label": "CACI Facials"
@@ -14,11 +15,7 @@ export const treatmentGroups = [
         "href": "/treatments/dermaplaning-fareham/",
         "label": "Dermaplaning"
       }
-    ]
-  },
-  {
-    "title": "Skin Treatments",
-    "links": [
+    ,
       {
         "href": "/treatments/microneedling-fareham/",
         "label": "Microneedling"

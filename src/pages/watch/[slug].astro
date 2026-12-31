@@ -1,4 +1,6 @@
 ---
+import DesktopNav from "../../components/DesktopNav.astro";
+import { treatmentGroups } from "../../data/treatmentGroups";
 import { films } from '../../data/watch';
 import { getVideoObjects } from '../../data/videoSeo';
 import { SITE_URL, BOOKING_URL, WHATSAPP_URL } from '../../data/site';
@@ -20,20 +22,22 @@ const schema = { ...getVideoObjects([film.id])[0], url: canonical, mainEntityOfP
   <link rel="canonical" href={canonical}/>
   <link rel="icon" href="/images/fyb-header-logo.svg"/>
   <script type="application/ld+json" set:html={JSON.stringify(schema)}/>
+<meta property="og:image" content="https://foreveryoungbeautybylayla.co.uk/images/layla-facial-treatment.webp" />
 </head>
 <body>
-  <header><a href="/">Forever Young Beauty <em>by Layla</em></a></header>
+  <DesktopNav /><header><a href="/">Forever Young Beauty <em>by Layla</em></a><details><summary>Browse treatments</summary>{treatmentGroups.map(g=><div>{g.links.map(l=><a href={l.href}>{l.label}</a>)}</div>)}</details></header>
   <main>
     <h1>{film.title}</h1>
     <video controls playsinline preload="none" src={film.file} poster={film.thumbnail} aria-label={film.name}>
+      <track kind="subtitles" label="English visual guide" srclang="en" src={'/captions/'+film.id+'.vtt'} />
       <a href={film.file}>Open the video</a>
     </video>
     <nav aria-label="Bookings and enquiries">
       <a href={BOOKING_URL}>Book on Treatwell</a>
-      <a href={WHATSAPP_URL}>Ask Layla on WhatsApp</a>
+      <a href={WHATSAPP_URL}>WhatsApp Layla</a>
     </nav>
-    <p>{film.description}</p>
-    <a href={film.related === '/' ? '/#treatments' : film.related}>{film.related === '/' ? 'Explore treatments' : 'Read about ' + film.title}</a>
+    <p>{film.description}</p><details><summary>What happens in the video?</summary><p>{({"jet":"I prepare the skin and protect the eye area. I show the handpiece and move it gently across the face. I mix the mask, then brush it onto the skin.","microneedling":"I cleanse the skin and prepare the face. The treatment products and pen are shown close up. I apply a mask over the face.","acne":"A close view of the microneedling handpiece moving across the cheek.","reel1":"I prepare the face and show the light panel. The panel glows above the client’s face.","reel2":"A handpiece moves across the skin while I steady the client’s face.","reel3":"I apply a facial product with a brush. Close-up of the treatment around the brow and forehead."} as Record<string,string>)[film.id]}</p></details>
+    <a href={film.related === '/' ? '/treatments/facials-fareham/' : film.related}>{film.related === '/' ? 'Compare facials and LED light therapy' : 'Read about ' + film.title}</a>
     {film.id === 'microneedling' && (
       <p>Considering microneedling for marks left by acne? Read about <a href="/skin-concerns/acne-scarring-fareham/">acne scars, changes in skin colour and treatment options in Fareham</a>.</p>
     )}
@@ -49,6 +53,10 @@ const schema = { ...getVideoObjects([film.id])[0], url: canonical, mainEntityOfP
 </body>
 </html>
 <style>
+  @media(min-width:1120px){header{display:none}}
+  header summary{cursor:pointer;padding:.55rem}
+  header details a{display:inline-block;padding:.65rem;font:1rem system-ui;text-decoration:underline}
+
   body{margin:0;background:#faf7f2;color:#142c3a;text-align:center;font:1rem/1.6 system-ui}
   header,footer{padding:1rem;background:#142c3a;color:#fff8eb}
   header a{font:1.35rem Georgia,serif;text-decoration:none}
