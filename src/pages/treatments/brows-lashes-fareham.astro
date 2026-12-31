@@ -7,7 +7,7 @@ import DesktopNav from "../../components/DesktopNav.astro";
 import { TREATMENT_PAGES, PROVIDER, DIRECTIONS_URL, BOOKING_URL, WHATSAPP_URL } from "../../data/site";
 const path = "/treatments/brows-lashes-fareham/";
 const title = "Eyebrow Waxing, Brow & Lash Tinting in Fareham | Layla";
-const description = "Eyebrow shaping, waxing and lash or brow tinting at Abshot Country Club near Locks Heath. Ask Layla about patch tests and see appointment times on Treatwell.";
+const description = "Eyebrow shaping, waxing and lash or brow tinting at Abshot Country Club near Locks Heath. Book a Patch Test on Treatwell.";
 const canonical = "https://foreveryoungbeautybylayla.co.uk/treatments/brows-lashes-fareham/";
 const booking = BOOKING_URL;
 const schema = {
@@ -47,11 +47,12 @@ const schema = {
     <p class="service-switcher-back"><a href="#brow-lash-options">Back to brow and lash treatments</a></p></section>
     <section id="brow-lash-tinting">
       <h2>Eyebrow and eyelash tinting</h2>
-      <p>A brow tint adds colour to your natural eyebrow hairs. If you’d like darker lashes, look for eyelash tinting on <a href={BOOKING_URL}>my Treatwell menu</a>. Before you book, <a href={WHATSAPP_URL}>ask me about patch testing</a> and how far ahead to arrange it.</p>
+      <p>Tinting adds colour to your natural brow hairs or lashes. For either option, look for <strong>Eyebrow &amp; Eyelash Tinting</strong> on my Treatwell menu.</p>
+      <p>You can <a href={BOOKING_URL}>book a Patch Test on Treatwell</a>. If you’re unsure whether you need one or how far ahead to book it, <a href={WHATSAPP_URL}>message me on WhatsApp</a>.</p>
     <p class="service-switcher-back"><a href="#brow-lash-options">Back to brow and lash treatments</a></p></section>
     <section>
       <h2>Not sure which treatment to choose?</h2>
-      <p>Waxing changes the outline of your brows. Tinting adds colour to the hairs. If you’re happy with the shape but your brows look faint, ask about a tint. For help choosing, <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">send Layla a question on WhatsApp</a>. Treatwell shows the current services, suitability information, prices and available appointments.</p>
+      <p>Waxing changes the outline of your brows. Tinting adds colour to the hairs. If you’re happy with the shape but your brows look faint, ask about a tint. For help choosing, <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">send me a question on WhatsApp</a>. Treatwell shows the current services, suitability information, prices and available appointments.</p>
       <p>Looking for leg, bikini, Brazilian, Hollywood or other waxing instead? Visit the separate <a href="/treatments/waxing-fareham/">women's and men's waxing page</a>.</p>
     </section>
     <TreatmentActions />
@@ -62,16 +63,16 @@ const schema = {
     <section>
       <h2>Brows and lashes: common questions</h2>
       <h3>Can I book eyebrow waxing online?</h3>
-      <p>Yes. Choose from the current brow appointments shown on Treatwell. You can ask Layla which option might suit you before booking.</p>
+      <p>Yes. Choose from the current brow appointments shown on Treatwell. You can ask me which option might suit you before booking.</p>
       <h3>Will I need a patch test before a tint?</h3>
-      <p>Tinting can involve ingredients that cause allergic reactions. Please check with Layla about patch-testing requirements, previous reactions and any relevant sensitivities before making an appointment.</p>
+      <p>Tinting can involve ingredients that cause allergic reactions. You can <a href={BOOKING_URL}>book a Patch Test on Treatwell</a>. Please <a href={WHATSAPP_URL}>message me on WhatsApp</a> before booking if you’ve had a reaction, have sensitivities or need to check the requirements.</p>
       <h3>Where can I see prices and availability?</h3>
-      <p>All current prices and available appointments are on <a href={booking}>Layla's Treatwell booking page</a>.</p>
+      <p>All current prices and available appointments are on <a href={booking}>my Treatwell booking page</a>.</p>
     </section>
     <section class="trust"><h2>Brows and lashes client reviews</h2><blockquote><p>“Layla always provides a careful, thorough tinting experience with good results.”</p><footer>Pat · Eyebrow &amp; Eyelash Tinting · Treatwell verified review</footer></blockquote><blockquote><p>“Great treatment and work, I love how it looks every time!”</p><footer>Allison · Eyebrow &amp; Eyelash Tinting · Treatwell verified review</footer></blockquote><blockquote><p>“Layla did a great job or making my eyebrows look really natural. This is the most relaxing eyebrow and eyelash tint I’ve ever had! Thank you :)”</p><footer>Katie · Eyebrow &amp; Eyelash Tinting · Treatwell verified review</footer></blockquote><p><a href="https://www.treatwell.co.uk/place/forever-young-beauty-by-layla/#reviews" target="_blank" rel="noopener noreferrer">Read verified Treatwell reviews</a></p></section>
     <section class="contact">
       <h2>Ready to book your brow or lash appointment?</h2>
-      <p>Explore the current brow and lash treatments and appointment times on Treatwell, or ask Layla a question first.</p>
+      <p>Explore the current brow and lash treatments and appointment times on Treatwell, or ask me a question first.</p>
       <a class="button" href={booking}>Book on Treatwell</a>
       
     <div class="contact-actions"><a class="contact-action maps-action" href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer">Directions on Google Maps</a><a class="contact-action whatsapp-action" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp Layla</a></div></section>
