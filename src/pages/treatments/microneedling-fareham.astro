@@ -21,7 +21,7 @@ const schema = {"@context":"https://schema.org","@type":"Service","name":"Micron
 <body>
 <DesktopNav />
 <header class="top"><a class="brand" href="/" aria-label="Forever Young Beauty homepage"><strong>Forever Young Beauty</strong><span>by Layla</span></a><a class="corner-logo" href="/" aria-label="Return to homepage"><img src="/images/fyb-wordmark-1.png" alt="Forever Young Beauty logo" width="62" height="62" loading="eager" /></a><details class="menu"><summary aria-label="Open site menu"><span class="hamburger" aria-hidden="true">☰</span></summary><SiteNavigation currentPath={path} /></details></header>
-<main><TreatmentBreadcrumb name="Microneedling in Fareham" path={path} /><section class="hero treatment-cover" data-family="microneedling"><img class="cover-photo" src="/videos/Microneedling_Highlight-poster.jpg" alt="" fetchpriority="high" /><div class="inner"><p class="eyebrow">Skin treatments · Abshot Country Club</p><h1>Microneedling in Fareham</h1><p class="lead">Give your skin a little attention. If you're hoping for smoother, more radiant-looking skin, explore microneedling for uneven texture, fine lines and certain acne scars with Layla in Titchfield Common, near Fareham and Locks Heath.</p><div class="hero-actions"><a class="button" href={BOOKING_URL}>Book on Treatwell</a><a class="button chat" href={WHATSAPP_URL}>WhatsApp Layla</a></div>
+<main><TreatmentBreadcrumb name="Microneedling in Fareham" path={path} /><section class="hero treatment-cover" data-family="microneedling"><img class="cover-photo" src="/videos/Microneedling_Highlight-poster.jpg" alt="" fetchpriority="high" /><div class="inner"><p class="eyebrow">Skin treatments · Abshot Country Club</p><h1>Microneedling in Fareham</h1><p class="lead">Microneedling with Dermapen for uneven texture and some acne scars in Titchfield Common.</p><div class="hero-actions"><a class="button" href={BOOKING_URL}>Book on Treatwell</a><a class="button chat" href={WHATSAPP_URL}>WhatsApp Layla</a></div>
 <p class="price-guide">See live prices and available times on Treatwell.</p></div></section>
 <div class="content">
 <details class="service-switcher"><summary>Other skin treatments</summary><div class="service-switcher-links"><a href="/treatments/jet-plasma-fareham/">Jet Plasma</a><a href="/skin-concerns/acne-scarring-fareham/">Acne Scarring &amp; Skin Texture</a></div></details>
@@ -61,4 +61,10 @@ a.button{display:inline-flex;align-items:center;justify-content:center;min-heigh
 blockquote{background:#fff!important;border:1px solid #dce1e3!important;border-top:3px solid #b09a6e!important;border-radius:14px!important;padding:1.4rem 1.6rem!important;margin:1.25rem 0!important;box-shadow:none!important}
 blockquote p{font-style:italic;line-height:1.75}
 blockquote footer{background:transparent!important;color:#626a70!important;font-size:.9rem!important;text-align:left!important;padding:0!important;margin-top:.8rem}
+/* Keep both booking and messaging within reach on short phones. */
+@media (max-width: 420px) and (max-height: 700px) {
+  main .hero.treatment-cover { display: flex; flex-direction: column; }
+  main .hero.treatment-cover .cover-photo { order: 2; width: 100%; }
+  main .hero.treatment-cover .inner { width: 100%; }
+}
 </style>
