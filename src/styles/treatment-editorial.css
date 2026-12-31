@@ -54,3 +54,10 @@ main .content :is(p,li) a:not(.button){color:#17425b;text-decoration:underline;t
 main .content section{scroll-margin-top:6rem}
 @media(max-width:800px){main .hero.treatment-cover:has(.cover-photo) .cover-photo{order:2;width:100%}main .hero.treatment-cover .inner{width:100%}}
 @media(min-width:801px){main .hero.treatment-cover:has(.cover-photo) .cover-photo{max-height:36rem}}
+
+@media(max-width:359px) and (max-height:700px){
+main .hero.treatment-cover .inner{padding:1rem}
+main .hero.treatment-cover .hero-actions .button{flex:1 1 0;min-width:0;font-size:.875rem;line-height:1.25;min-height:56px;padding:.5rem .25rem}
+main .hero.treatment-cover .lead{margin-bottom:.7rem;font-size:1rem;line-height:1.42}
+main .hero.treatment-cover h1{margin:.4rem auto .65rem;font-size:1.75rem}
+}
