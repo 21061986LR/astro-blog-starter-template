@@ -61,3 +61,7 @@ main .hero.treatment-cover .hero-actions .button{flex:1 1 0;min-width:0;font-siz
 main .hero.treatment-cover .lead{margin-bottom:.7rem;font-size:1rem;line-height:1.42}
 main .hero.treatment-cover h1{margin:.4rem auto .65rem;font-size:1.75rem}
 }
+
+main .hero.treatment-cover[data-family="chemical-peels"] .cover-photo{object-position:50% 22%}
+main .hero.treatment-cover[data-family="jet-plasma"] .cover-photo{object-position:50% 51%}
+main a[href*="#serviceDetails="]{color:inherit;text-decoration:underline;text-underline-offset:.16em}
