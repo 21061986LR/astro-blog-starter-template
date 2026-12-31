@@ -44,6 +44,8 @@ export const NAV_LINKS = [
 
 // The treatment pages, for "Explore more treatments" links.
 export const TREATMENT_PAGES = [
+  { href: "/treatments/facials-fareham/", label: "Facials & LED in Fareham" },
+  { href: "/treatments/chemical-peels-fareham/", label: "Chemical Peels in Fareham" },
   { href: "/treatments/caci-facials-fareham/", label: "CACI Facials in Fareham" },
   { href: "/treatments/dermaplaning-fareham/", label: "Dermaplaning in Fareham" },
   { href: "/treatments/microneedling-fareham/", label: "Microneedling in Fareham" },

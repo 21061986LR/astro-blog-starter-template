@@ -1,4 +1,5 @@
 ---
+import QuickBooking from "../../components/QuickBooking.astro";
 import TreatmentActions from "../../components/TreatmentActions.astro";
 import "../../styles/treatment-editorial.css";
 import TreatmentBreadcrumb from "../../components/TreatmentBreadcrumb.astro";
@@ -30,13 +31,20 @@ const schema = {
 <!doctype html>
 <html lang="en-GB">
 <head>
-    <link rel="icon" type="image/svg+xml" sizes="any" href="/images/fyb-header-logo.svg" /><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={canonical}/><meta name="robots" content="index,follow"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:type" content="website"/><script type="application/ld+json" set:html={JSON.stringify(schema)} /></head>
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/images/fyb-header-logo.svg" /><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title}</title><meta name="description" content={description}/><link rel="canonical" href={canonical}/><meta name="robots" content="index,follow"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:type" content="website"/><script type="application/ld+json" set:html={JSON.stringify(schema)} /><meta property="og:image" content="https://foreveryoungbeautybylayla.co.uk/images/room-wide.jpg" />
+</head>
 <body>
 <DesktopNav />
 <header class="top"><a class="brand" href="/" aria-label="Forever Young Beauty homepage"><strong>Forever Young Beauty</strong><span>by Layla</span></a><a class="corner-logo" href="/" aria-label="Return to homepage"><img src="/images/fyb-wordmark-1.png" alt="Forever Young Beauty logo" width="62" height="62" loading="eager" /></a><details class="menu"><summary aria-label="Open site menu"><span class="hamburger" aria-hidden="true">☰</span></summary><SiteNavigation currentPath={path} /></details></header>
 <main><TreatmentBreadcrumb name="Body Treatments in Fareham" path={path} /><section class="hero treatment-cover" data-family="body-treatments"><div class="inner"><p class="eyebrow">Body treatments · Abshot Country Club</p><h1>Body Treatments in Fareham</h1><p class="lead">Choose a relaxing back treatment, a warm oil and salt polish or targeted care for the appearance of cellulite in my Titchfield Common studio.</p><div class="hero-actions"><a class="button" href={BOOKING_URL}>Book on Treatwell</a><a class="button chat" href={WHATSAPP_URL}>WhatsApp Layla</a></div>
-<p class="price-guide">See live prices and available times on Treatwell.</p><p class="salon-rating"><span aria-hidden="true">★★★★★</span> 5.0 on Treatwell · 500+ reviews<br />Treatwell Top Rated 2024, 2025 &amp; 2026</p></div></section>
+<p class="price-guide">Choose the treatment name below on Treatwell. Prices and times are live on Treatwell.</p><p class="salon-rating"><span aria-hidden="true">★★★★★</span> 5.0 on Treatwell · 500+ reviews<br />Treatwell Top Rated 2024, 2025 &amp; 2026</p></div></section>
 <div class="content">
+
+<section id="skin-bliss-back-treatment">
+<h2>Skin Bliss Back Treatment</h2>
+<p>Choose this hour-long appointment if you’d like to spend time caring for the skin on your back, an area that can be difficult to reach yourself. Tell me about any dry or sensitive patches so we can discuss what will feel comfortable.</p>
+<p>If it’s tight shoulders or aching muscles that brought you here, take a look at my <a href="/treatments/massage-fareham/">massage options</a> instead.</p>
+</section>
 <details id="body-options" class="service-switcher"><summary>Compare body treatments</summary>
 <div class="service-switcher-links">
 <a href="#skin-bliss-back-treatment">Skin Bliss Back Treatment</a>
@@ -45,11 +53,6 @@ const schema = {
 <a href="#vacuum-treatment">Anti-Cellulite Vacuum Treatment</a>
 <a href="#ultrasound-therapy">Ultrasound &amp; radiofrequency enquiries</a>
 </div></details>
-<section id="skin-bliss-back-treatment">
-<h2>Skin Bliss Back Treatment</h2>
-<p>Choose this hour-long appointment if you’d like to spend time caring for the skin on your back, an area that can be difficult to reach yourself. Tell me about any dry or sensitive patches so we can discuss what will feel comfortable.</p>
-<p>If it’s tight shoulders or aching muscles that brought you here, take a look at my <a href="/treatments/massage-fareham/">massage options</a> instead.</p>
-</section>
 <section id="monuspa-hot-oil-salt-scrub">
 <h2>MONUSpa Hot Oil &amp; Salt Scrub Polish</h2>
 <p>This 30-minute treatment combines warm oil with an exfoliating salt scrub to leave skin feeling smoother. It’s a good choice if you enjoy a textured body polish and have less time for your visit.</p>
@@ -57,7 +60,7 @@ const schema = {
 </section>
 <section id="cellulite-reduction">
 <h2>Cellulite Reduction Therapy</h2>
-<p>Treatwell lists this one-hour option separately from vacuum treatment. It focuses on the appearance of dimpled skin. We’ll discuss the area you’d like to focus on and what changes you hope to see. <a href={WHATSAPP_URL}>Check the technique with me</a> before booking if you have a preference. Results vary.</p>
+<p>This option focuses on the appearance of dimpled skin. We’ll discuss the area you’d like to focus on and what changes you hope to see. <a href={WHATSAPP_URL}>Check the technique with me</a> before booking if you have a preference. Results vary.</p>
 </section>
 <section id="vacuum-treatment">
 <h2>Anti-Cellulite Vacuum Treatment</h2>
@@ -73,6 +76,7 @@ const schema = {
 <figure class="studio-view"><img src="/images/room-wide.jpg" alt="Private treatment room at Abshot Country Club" loading="lazy" /><figcaption>My treatment room in Titchfield Common</figcaption></figure><section class="contact"><h2>Book body treatments in Fareham</h2><p>Abshot Country Club, Little Abshot Road, Titchfield Common, Fareham, Hampshire PO14 4LN. See <a href="/our-location/">how to find the studio</a>.</p><a class="button" href={booking}>Book on Treatwell</a><div class="contact-actions"><a class="contact-action maps-action" href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer">Directions on Google Maps</a><a class="contact-action whatsapp-action" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp Layla</a></div></section>
 <nav aria-label="Other treatments"><h2>Explore more treatments</h2><div class="links">{TREATMENT_PAGES.filter((t) => t.href !== path).map((t) => <a href={t.href}>{t.label}</a>)}</div></nav>
 </div></main>
+<QuickBooking />
 <footer><a href="/">Forever Young Beauty by Layla</a> · Titchfield Common, Fareham</footer>
 <SiteMenuBehaviour />
 <script src="/booking-tracking.js" defer></script>

@@ -1,0 +1,28 @@
+---
+import { BOOKING_URL, WHATSAPP_URL } from "../data/site";
+---
+<div class="quick-book" hidden><a href={BOOKING_URL}>Book on Treatwell</a><a href={WHATSAPP_URL}>WhatsApp Layla</a></div>
+<script>
+const dock = document.querySelector<HTMLElement>('.quick-book');
+const hero = document.querySelector('.hero-actions');
+if(dock && hero){
+ const update = () => {
+  dock.hidden = hero.getBoundingClientRect().bottom > 0 || !!document.querySelector('.menu[open],#fyb-analytics[open]') ||
+   Array.from(document.querySelectorAll('.contact,.treatment-actions,footer,video')).some(el=>{
+    const r=el.getBoundingClientRect(); return r.top<innerHeight && r.bottom>0;
+   });
+ };
+ for (const name of ['scroll','resize','pageshow']) window.addEventListener(name,update,{passive:true});
+ document.addEventListener('toggle',update,true);
+ update();
+}
+</script>
+<style>
+.quick-book{display:none}
+@media(max-width:800px){
+.quick-book:not([hidden]){position:fixed;z-index:15;bottom:0;left:0;right:0;background:#19394a;display:flex;gap:.42rem;padding:.52rem .6rem calc(.52rem + env(safe-area-inset-bottom))}
+.quick-book a{flex:1;display:grid;place-items:center;text-align:center;text-decoration:none;min-height:46px;font:650 .87rem/1.2 system-ui;border-radius:30px;color:#142c3a;background:#d2b781}
+.quick-book a+a{background:white}
+:global(html:has(.quick-book)){scroll-padding-bottom:6rem}
+}
+</style>
