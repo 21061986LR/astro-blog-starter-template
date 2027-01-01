@@ -1,0 +1,12 @@
+/* Keep content readable when visitors increase their browser text size.
+   Long words can break only when they cannot fit on a line. */
+main { overflow-wrap: anywhere; }
+
+/* Override legacy page-scoped nowrap rules on these two elements only. */
+.top .brand strong,
+body .postcode-nowrap {
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.top .brand { min-width: 0; }
