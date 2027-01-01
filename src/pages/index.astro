@@ -1,4 +1,5 @@
 ---
+import SitePrivacy from "../components/SitePrivacy.astro";
 import SiteMenuBehaviour from "../components/SiteMenuBehaviour.astro";
 import { getVideoObjects } from "../data/videoSeo";
 import SiteNavigation from "../components/SiteNavigation.astro";
@@ -394,7 +395,6 @@ const schema = {
       table.hours { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
       table.hours td { padding: 0.45rem 0; border-bottom: 1px solid var(--line); }
       table.hours td:last-child { text-align: right; color: var(--soft); }
-      .map-embed { border: 0; width: 100%; height: 320px; border-radius: 14px; }
       address { font-style: normal; color: var(--soft); }
 
       footer.site {
@@ -610,7 +610,7 @@ const schema = {
         <h2>Find your treatment</h2>
         <div class="collections">
           <article>
-            <img src="/images/facial-hands.webp" alt="Gentle facial massage during a treatment" loading="lazy" fetchpriority="low" decoding="async" />
+            <img src="/images/facial-hands.webp" width="597" height="596" alt="Gentle facial massage during a treatment" loading="lazy" fetchpriority="low" decoding="async" />
             <h3>Facials</h3>
             <p>Compare cleansing, LED, toning and gentle exfoliation.</p><a href="/treatments/facials-fareham/">Find your facial</a>
             <a href="/treatments/caci-facials-fareham/">CACI facials</a>
@@ -618,7 +618,7 @@ const schema = {
             <a href="/treatments/dermaplaning-fareham/">Dermaplaning</a>
           </article>
           <article>
-            <img src="/videos/Jet_Plasma_Highlight-poster.jpg" alt="Layla performing Jet Plasma" loading="lazy" fetchpriority="low" decoding="async" />
+            <img src="/videos/Jet_Plasma_Highlight-poster.jpg" width="720" height="1280" alt="Layla performing Jet Plasma" loading="lazy" fetchpriority="low" decoding="async" />
             <h3>Skin treatments</h3>
             <p>Explore options for uneven texture, acne scarring and fine lines.</p>
             <a href="/treatments/jet-plasma-fareham/">Jet Plasma</a>
@@ -626,7 +626,7 @@ const schema = {
             <a href="/skin-concerns/acne-scarring-fareham/">Acne scars &amp; skin texture</a>
           </article>
           <article>
-            <img src="/images/back-massage.webp" alt="Hands-on back massage in the treatment room" loading="lazy" fetchpriority="low" decoding="async" />
+            <img src="/images/back-massage.webp" width="900" height="1100" alt="Hands-on back massage in the treatment room" loading="lazy" fetchpriority="low" decoding="async" />
             <h3>Massage</h3>
             <p>Unwind with a Swedish massage or focus on tight muscles with deep tissue work.</p>
             <a href="/treatments/massage-fareham/">All massage options</a>
@@ -761,7 +761,7 @@ const schema = {
           </div>
           <div>
             <h3>3. Feel at ease</h3>
-            <p>It's fine to ask questions. Tell me about any relevant skin concerns, sensitivities or health considerations so you can discuss treatment suitability and aftercare together.</p>
+            <p>It's fine to ask questions. Tell me about any relevant skin concerns, sensitivities or health considerations so we can discuss treatment suitability and aftercare together.</p>
           </div>
         </div>
       </div>
@@ -819,6 +819,13 @@ const schema = {
 
               <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">WhatsApp Layla</a>
             </p>
+            <p style="margin-top:1rem;">
+              <a class="btn btn-ghost" href={DIRECTIONS_URL} rel="noreferrer"
+                >Get directions</a
+              >
+            </p>
+          </div>
+          <div>
             <table class="hours" aria-label="Opening hours">
               <tr><td>Monday</td><td>11:00 – 19:30</td></tr>
               <tr><td>Tuesday</td><td>11:00 – 19:30</td></tr>
@@ -828,18 +835,7 @@ const schema = {
               <tr><td>Saturday</td><td>11:00 – 15:00</td></tr>
               <tr><td>Sunday</td><td>Closed</td></tr>
             </table>
-            <p style="margin-top:1rem;">
-              <a class="btn btn-ghost" href={DIRECTIONS_URL}
-                >Get directions</a
-              >
-            </p>
           </div>
-          <iframe
-            class="map-embed"
-            title="Map showing Forever Young Beauty by Layla at Abshot Country Club, Fareham"
-            src="https://www.google.com/maps?q=Forever+Young+Beauty+By+Layla,+Abshot+Country+Club,+Little+Abshot+Rd,+Fareham+PO14+4LN&output=embed"
-            loading="lazy" fetchpriority="low"
-            referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
       </div>
     </section>
@@ -861,7 +857,7 @@ const schema = {
           Serving Fareham, Titchfield, Locks Heath, Whiteley, Park Gate,
           Warsash, Stubbington, Portsmouth &amp; Southampton
         </p>
-        <p>© 2026 {business.name}</p>
+        <p>© {business.name}</p>
       </div>
     </footer>
     <div class="book-bar" id="bookBar" inert aria-hidden="true">
@@ -967,6 +963,7 @@ const schema = {
       })();
     </script>
   <SiteMenuBehaviour />
-<script src="/booking-tracking.js" defer></script>
+
+<SitePrivacy />
 </body>
 </html>

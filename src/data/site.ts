@@ -5,6 +5,12 @@ export const SITE_URL = "https://foreveryoungbeautybylayla.co.uk";
 // as the "Book now" button on Layla's Treatwell site, so clients skip that extra page.
 export const BOOKING_URL =
   "https://widget.treatwell.co.uk/place/forever-young-beauty-by-layla/?utm_source=partner&utm_medium=partner-site-book-now-widget";
+// Filter the booking menu to a service with its selectable appointment options.
+export function serviceBookingUrl(service: string): string {
+  const url = new URL(BOOKING_URL);
+  url.searchParams.set("serviceIds", service);
+  return url.toString();
+}
 // Layla's Treatwell page (menu, prices and reviews): the footer link and Google's business data.
 export const TREATWELL_URL = "https://laylaradestock.mytreatwell.co.uk/";
 export const PHONE = "+447799890398";

@@ -68,10 +68,25 @@ main .hero.treatment-cover h1{margin:.4rem auto .65rem;font-size:min(1.75rem,cal
 
 main .hero.treatment-cover[data-family="chemical-peels"] .cover-photo{object-position:50% 22%}
 main .hero.treatment-cover[data-family="jet-plasma"] .cover-photo{object-position:50% 51%}
-main a[href*="#serviceDetails="]{color:inherit;text-decoration:underline;text-underline-offset:.16em}
+main a[href*="serviceIds="]{color:inherit;text-decoration:underline;text-underline-offset:.16em}
 
 main:has(.treatment-cover) .content{padding-inline:min(1.25rem,6.25vw)}
 main .content .button{padding-inline:min(1.4rem,7vw)}
 main .content .contact-actions a.contact-action.contact-action{padding-inline:min(1.25rem,6.25vw)}
 main .content .links{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(210px,12.5rem)),1fr))}
 main :is(.contact,.choices){--room:74vw}
+
+main .choices .button.service-book {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 48px;
+  margin-top: 1rem;
+  padding: .7rem min(1rem, 4vw);
+  background: #d2b781;
+  color: #142c3a;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+main .choices .button.service-book:is(:hover, :focus-visible) { text-decoration: underline; }

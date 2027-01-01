@@ -1,4 +1,5 @@
 ---
+import SitePrivacy from "../../components/SitePrivacy.astro";
 import QuickBooking from "../../components/QuickBooking.astro";
 import TreatmentActions from "../../components/TreatmentActions.astro";
 import "../../styles/treatment-editorial.css";
@@ -6,7 +7,7 @@ import TreatmentBreadcrumb from "../../components/TreatmentBreadcrumb.astro";
 import SiteMenuBehaviour from "../../components/SiteMenuBehaviour.astro";
 import SiteNavigation from "../../components/SiteNavigation.astro";
 import DesktopNav from "../../components/DesktopNav.astro";
-import { TREATMENT_PAGES, PROVIDER, DIRECTIONS_URL, BOOKING_URL, WHATSAPP_URL } from "../../data/site";
+import { TREATMENT_PAGES, PROVIDER, DIRECTIONS_URL, BOOKING_URL, serviceBookingUrl, WHATSAPP_URL } from "../../data/site";
 const path = "/treatments/chemical-peels-fareham/";
 const title = "Chemical Peels in Fareham | BioRePeelCl3 & MONU+ | Layla";
 const description = "Explore five chemical peels at Abshot Country Club in Titchfield Common. Compare BioRePeelCl3, MONU+ and Revival options and find each on Treatwell.";
@@ -25,15 +26,16 @@ const schema = {"@context":"https://schema.org","@type":"Service","name":"Chemic
 <main><TreatmentBreadcrumb name="Chemical peels in Fareham" path={path} /><section class="hero treatment-cover" data-family="chemical-peels"><img class="cover-photo" src="/images/layla-facial-treatment.webp" alt="" fetchpriority="high" /><div class="inner"><p class="eyebrow">Skin care · Abshot Country Club</p><h1>Chemical peels in Fareham</h1><p class="lead">I offer five peel appointments at Abshot Country Club. Here’s how to compare them and find the right name on Treatwell.</p><div class="hero-actions"><a class="button" href={BOOKING_URL}>Book on Treatwell</a><a class="button chat" href={WHATSAPP_URL}>WhatsApp Layla</a></div>
 <p class="price-guide">On Treatwell, open <strong>Face</strong> for all five peels, prices and available times.</p><p class="salon-rating"><span aria-hidden="true">★★★★★</span> 5.0 on Treatwell · 500+ reviews<br />Treatwell Top Rated 2024, 2025 &amp; 2026</p></div></section>
 <div class="content"><section><h2>Choosing a peel</h2><p>A chemical peel uses a solution to exfoliate the skin. If you’re choosing between treatments, tell me what you notice most when you look in the mirror and how your skin usually responds to exfoliation.</p>
-<div class="choices"><article><h3 style="--word:6.1">BioRePeelCl3</h3><p>BioRePeelCl3 is a TCA-based peel. Choose <strong>Chemical Peel - BioRePeelCl3</strong>. If you’ve had a peel elsewhere, let me know which one and when.</p></article>
-<article><h3>MONU+</h3><p>The <a href={BOOKING_URL + '#serviceDetails=TR982290'}>MONU+ Resurface &amp; Peel system</a> gently exfoliates the surface of your skin. We’ll go through your current skincare before deciding whether to proceed.</p></article></div></section>
-<section><h2>Which Revival peel?</h2><p>Under <strong>Face</strong> on Treatwell, look for these three options.</p><ul><li><a href={BOOKING_URL + '#serviceDetails=TR3842666'}>Facial - Revival Brightening Peel</a> combines lactic, malic and kojic acids with vitamin C for dull-looking skin.</li><li><a href={BOOKING_URL + '#serviceDetails=TR3842667'}>Facial - Revival Clarifying Peel</a> uses salicylic acid for oily skin and clogged pores.</li><li><a href={BOOKING_URL + '#serviceDetails=TR3842668'}>Facial - Revival Anti Ageing Peel</a> uses glycolic acid and other hydroxy acids to exfoliate uneven surface texture.</li></ul><p>Treatwell lists each of the five peels as an hour. Choose the full treatment name to see current prices and times.</p></section><TreatmentActions />
+<div class="choices"><article><h3 style="--word:6.1">BioRePeelCl3</h3><p>BioRePeelCl3 is a TCA-based peel. Choose <strong>Chemical Peel - BioRePeelCl3</strong>. If you’ve had a peel elsewhere, let me know which one and when.</p><a class="button service-book" href={serviceBookingUrl("TR3842606")}>Book BioRePeelCl3</a></article>
+<article><h3>MONU+</h3><p>The <a href={serviceBookingUrl("TR982290")}>MONU+ Resurface &amp; Peel system</a> gently exfoliates the surface of your skin. We’ll go through your current skincare before deciding whether to proceed.</p></article></div></section>
+<section><h2>Which Revival peel?</h2><p>Under <strong>Face</strong> on Treatwell, look for these three options.</p><ul><li><a href={serviceBookingUrl("TR3842666")}>Facial - Revival Brightening Peel</a> combines lactic, malic and kojic acids with vitamin C for dull-looking skin.</li><li><a href={serviceBookingUrl("TR3842667")}>Facial - Revival Clarifying Peel</a> uses salicylic acid for oily skin and clogged pores.</li><li><a href={serviceBookingUrl("TR3842668")}>Facial - Revival Anti Ageing Peel</a> uses glycolic acid and other hydroxy acids to exfoliate uneven surface texture.</li></ul><p>Treatwell lists each of the five peels as an hour. Choose the full treatment name to see current prices and times.</p></section><TreatmentActions />
 <section><h2>What should I expect?</h2><h3>Will I feel it?</h3><p>You may feel tingling or warmth during application. Tell me straight away if you feel uncomfortable.</p><h3>Will my skin peel afterwards?</h3><p>Visible flaking varies. Redness and sensitivity can occur, so if you have an event coming up, <a href={WHATSAPP_URL}>check the timing with me first</a>. We’ll discuss aftercare and sun protection for your chosen peel.</p><h3>Can I book if I use active skincare?</h3><p>Tell me about retinoids, exfoliating acids, medication, skin irritation and recent treatments before booking. Bring the product names if you’re unsure.</p><h3>How many visits will I need?</h3><p>That depends on your aim and how your skin responds. We can review this after your first visit before you commit to further appointments.</p></section>
 <section><h2>Peel or facial?</h2><p>If you’re looking for relaxation or a cleanse, compare <a href="/treatments/facials-fareham/">facials and LED light therapy</a>. If you’re concerned about <a href="/skin-concerns/acne-scarring-fareham/">marks or indentations after acne</a>, we can discuss those separately before choosing a treatment.</p></section><section class="contact"><h2 style="--word:5.8">Book your appointment</h2><p>My treatment room is at Abshot Country Club in Titchfield Common, near Locks Heath and Whiteley. There’s free parking outside. <a href="/our-location/">See how to find me</a>.</p><TreatmentActions /></section><nav aria-label="Other treatments"><h2>Explore more treatments</h2><div class="links">{TREATMENT_PAGES.filter((t) => t.href !== path).map((t) => <a href={t.href}>{t.label}</a>)}</div></nav></div></main>
 <QuickBooking />
 <footer><a href="/">Forever Young Beauty by Layla</a> · Titchfield Common, Fareham</footer>
 <SiteMenuBehaviour />
-<script src="/booking-tracking.js" defer></script>
+
+<SitePrivacy />
 </body></html>
 <style>
 /* Keep primary booking actions comfortably tappable on mobile. */

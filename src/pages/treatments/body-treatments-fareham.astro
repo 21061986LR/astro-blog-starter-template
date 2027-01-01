@@ -1,4 +1,5 @@
 ---
+import SitePrivacy from "../../components/SitePrivacy.astro";
 import QuickBooking from "../../components/QuickBooking.astro";
 import TreatmentActions from "../../components/TreatmentActions.astro";
 import "../../styles/treatment-editorial.css";
@@ -6,7 +7,7 @@ import TreatmentBreadcrumb from "../../components/TreatmentBreadcrumb.astro";
 import SiteMenuBehaviour from "../../components/SiteMenuBehaviour.astro";
 import SiteNavigation from "../../components/SiteNavigation.astro";
 import DesktopNav from "../../components/DesktopNav.astro";
-import { TREATMENT_PAGES, PROVIDER, DIRECTIONS_URL, BOOKING_URL, WHATSAPP_URL } from "../../data/site";
+import { TREATMENT_PAGES, PROVIDER, DIRECTIONS_URL, BOOKING_URL, serviceBookingUrl, WHATSAPP_URL } from "../../data/site";
 const path = "/treatments/body-treatments-fareham/";
 const title = "Body Treatments in Fareham | Forever Young Beauty by Layla";
 const description = "Explore Skin Bliss back care, MONUSpa salt scrubs and cellulite treatments with Layla at Abshot Country Club in Titchfield Common, Fareham.";
@@ -43,7 +44,7 @@ const schema = {
 <section id="skin-bliss-back-treatment">
 <h2>Skin Bliss Back Treatment</h2>
 <p>Choose this hour-long appointment if you’d like to spend time caring for the skin on your back, an area that can be difficult to reach yourself. Tell me about any dry or sensitive patches so we can discuss what will feel comfortable.</p>
-<p>See <a href={BOOKING_URL + '#serviceDetails=TR982275'}>Skin Bliss Back Treatment</a> on Treatwell.</p>
+<p>See <a href={serviceBookingUrl("TR982275")}>Skin Bliss Back Treatment</a> on Treatwell.</p>
 <p>If it’s tight shoulders or aching muscles that brought you here, take a look at my <a href="/treatments/massage-fareham/">massage options</a> instead.</p>
 </section>
 <details id="body-options" class="service-switcher"><summary>Compare body treatments</summary>
@@ -57,17 +58,17 @@ const schema = {
 <section id="monuspa-hot-oil-salt-scrub">
 <h2>MONUSpa Hot Oil &amp; Salt Scrub Polish</h2>
 <p>This 30-minute treatment combines warm oil with an exfoliating salt scrub to leave skin feeling smoother. It’s a good choice if you enjoy a textured body polish and have less time for your visit.</p>
-<p>See <a href={BOOKING_URL + '#serviceDetails=TR982278'}>MONUSpa Hot Oil &amp; Salt Scrub Polish</a> on Treatwell.</p>
+<p>See <a href={serviceBookingUrl("TR982278")}>MONUSpa Hot Oil &amp; Salt Scrub Polish</a> on Treatwell.</p>
 <p>If your skin is sensitive or you’ve recently had waxing, <a href={WHATSAPP_URL}>message me before booking</a> so we can discuss timing.</p>
 </section>
 <section id="cellulite-reduction">
 <h2>Cellulite Reduction Therapy</h2>
 <p>This option focuses on the appearance of dimpled skin. We’ll discuss the area you’d like to focus on and what changes you hope to see. <a href={WHATSAPP_URL}>Check the technique with me</a> before booking if you have a preference. Results vary.</p>
-<p>See <a href={BOOKING_URL + '#serviceDetails=TR3842659'}>Cellulite Reduction Therapy</a> on Treatwell.</p>
+<p>See <a href={serviceBookingUrl("TR3842659")}>Cellulite Reduction Therapy</a> on Treatwell.</p>
 </section>
 <section id="vacuum-treatment">
 <h2>Anti-Cellulite Vacuum Treatment</h2>
-<p>This option uses suction on the skin. If you’re comparing the two cellulite appointments, this is the one to choose when you specifically want vacuum treatment. See <a href={BOOKING_URL + '#serviceDetails=TR4085014'}>Anti-Cellulite Vacuum Treatment</a> on Treatwell. Allow an hour.</p>
+<p>This option uses suction on the skin. If you’re comparing the two cellulite appointments, this is the one to choose when you specifically want vacuum treatment. See <a href={serviceBookingUrl("TR4085014")}>Anti-Cellulite Vacuum Treatment</a> on Treatwell. Allow an hour.</p>
 <p>If you bruise easily or have any concerns about suction, please <a href={WHATSAPP_URL}>message me first</a>.</p>
 </section>
 <TreatmentActions />
@@ -82,7 +83,8 @@ const schema = {
 <QuickBooking />
 <footer><a href="/">Forever Young Beauty by Layla</a> · Titchfield Common, Fareham</footer>
 <SiteMenuBehaviour />
-<script src="/booking-tracking.js" defer></script>
+
+<SitePrivacy />
 </body></html>
 <style>
 a.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;text-align:center}

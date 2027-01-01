@@ -1,9 +1,9 @@
 ---
-import { BOOKING_URL, WHATSAPP_URL } from "../data/site";
+import { BOOKING_URL, serviceBookingUrl, WHATSAPP_URL } from "../data/site";
 
 interface Props { service?: string; label?: string }
 const { service, label = "Book on Treatwell" } = Astro.props;
-const href = service ? `${BOOKING_URL}#serviceDetails=${service}` : BOOKING_URL;
+const href = service ? serviceBookingUrl(service) : BOOKING_URL;
 ---
 <div class="treatment-actions">
   <a href={href}>{label}</a>
