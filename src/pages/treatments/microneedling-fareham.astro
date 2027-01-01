@@ -23,7 +23,7 @@ const schema = {"@context":"https://schema.org","@type":"Service","name":"Micron
 <body>
 <DesktopNav />
 <header class="top"><a class="brand" href="/" aria-label="Forever Young Beauty homepage"><strong>Forever Young Beauty</strong><span>by Layla</span></a><a class="corner-logo" href="/" aria-label="Return to homepage"><img src="/images/fyb-wordmark-1.png" alt="Forever Young Beauty logo" width="62" height="62" loading="eager" /></a><details class="menu"><summary aria-label="Open site menu"><span class="hamburger" aria-hidden="true">☰</span></summary><SiteNavigation currentPath={path} /></details></header>
-<main><TreatmentBreadcrumb name="Microneedling in Fareham" path={path} /><section class="hero treatment-cover" data-family="microneedling"><img class="cover-photo" src="/images/layla-mask.webp" alt="" fetchpriority="high" /><div class="inner"><p class="eyebrow">Skin treatments · Abshot Country Club</p><h1 style="--word:6.5">Microneedling in Fareham</h1><p class="lead">Microneedling with Dermapen for uneven texture and some acne scars in Titchfield Common.</p><div class="hero-actions"><a class="button" href={BOOKING_URL + '#serviceDetails=TR3842604'}>Book Microneedling with Dermapen</a><a class="button chat" href={WHATSAPP_URL}>WhatsApp Layla</a></div>
+<main><TreatmentBreadcrumb name="Microneedling in Fareham" path={path} /><section class="hero treatment-cover" data-family="microneedling"><img class="cover-photo" src="/images/microneedling-treatment.webp" alt="" width="1080" height="1080" fetchpriority="high" /><div class="inner"><p class="eyebrow">Skin treatments · Abshot Country Club</p><h1 style="--word:6.5">Microneedling in Fareham</h1><p class="lead">Microneedling with Dermapen for uneven texture and some acne scars in Titchfield Common.</p><div class="hero-actions"><a class="button" href={BOOKING_URL + '#serviceDetails=TR3842604'}>Book Microneedling with Dermapen</a><a class="button chat" href={WHATSAPP_URL}>WhatsApp Layla</a></div>
 <p class="price-guide">See prices and available times for <a href={BOOKING_URL + '#serviceDetails=TR3842604'}>Microneedling with Dermapen</a> on Treatwell.</p><p class="salon-rating"><span aria-hidden="true">★★★★★</span> 5.0 on Treatwell · 500+ reviews</p></div></section>
 <div class="content">
 
@@ -71,4 +71,6 @@ blockquote footer{background:transparent!important;color:#626a70!important;font-
   main .hero.treatment-cover .cover-photo { order: 2; width: 100%; }
   main .hero.treatment-cover .inner { width: 100%; }
 }
+/* Keep the client and pen-style instrument in view at mobile and desktop crops. */
+main .hero.treatment-cover[data-family="microneedling"] .cover-photo { object-position: 50% 67%; }
 </style>
