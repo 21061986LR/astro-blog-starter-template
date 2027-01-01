@@ -24,7 +24,7 @@ const schema = {"@context":"https://schema.org","@type":"Service","name":"Jet Pl
 <DesktopNav />
 <header class="top"><a class="brand" href="/" aria-label="Forever Young Beauty homepage"><strong>Forever Young Beauty</strong><span>by Layla</span></a><a class="corner-logo" href="/" aria-label="Return to homepage"><img src="/images/fyb-wordmark-1.png" alt="Forever Young Beauty logo" width="62" height="62" loading="eager" /></a><details class="menu"><summary aria-label="Open site menu"><span class="hamburger" aria-hidden="true">☰</span></summary><SiteNavigation currentPath={path} /></details></header>
 <main><TreatmentBreadcrumb name="Jet Plasma Treatments in Fareham" path={path} /><section class="hero treatment-cover" data-family="jet-plasma"><img class="cover-photo" src="/videos/Jet_Plasma_Highlight-poster.jpg" alt="" fetchpriority="high" /><div class="inner"><p class="eyebrow">Skin treatments · Abshot Country Club</p><h1>Jet Plasma Treatments in Fareham</h1><p class="lead">Jet Plasma is a non-invasive facial for people concerned about uneven skin texture. I move a handheld device across your skin to apply plasma to the surface.</p><div class="hero-actions"><a class="button" href={BOOKING_URL + '#serviceDetails=TR7328645'}>Book Plasma Channeling</a><a class="button chat" href={WHATSAPP_URL}>WhatsApp Layla</a></div>
-<p class="price-guide">On Treatwell, open <strong>Facials</strong> and choose <strong>Plasma Channeling</strong> for prices and times.</p><p class="salon-rating"><span aria-hidden="true">★★★★★</span> 5.0 on Treatwell · 500+ reviews</p></div></section>
+<p class="price-guide">The booking button above opens <strong>Plasma Channeling</strong> on Treatwell, where you can see prices and available times.</p><p class="salon-rating"><span aria-hidden="true">★★★★★</span> 5.0 on Treatwell · 500+ reviews</p></div></section>
 <div class="content">
 
 <section><h2>What happens during Jet Plasma?</h2><p>In my treatment room at Abshot Country Club, we start by talking about your skin and what you’d like to improve. You can see the handpiece I use and how I move it across the face in <a href="#film">my treatment video</a>.</p><p>The video also shows me preparing and applying a mask. Your appointment includes time to discuss your skin, comfort and aftercare.</p></section>
@@ -60,5 +60,11 @@ a.button{display:inline-flex;align-items:center;justify-content:center;min-heigh
   main .hero.treatment-cover { display: flex; flex-direction: column; }
   main .hero.treatment-cover .cover-photo { order: 2; width: 100%; }
   main .hero.treatment-cover .inner { width: 100%; }
+}
+/* Give the heading room to wrap between words at enlarged text sizes. */
+@media (max-width: 900px) {
+  main .hero.treatment-cover[data-family="jet-plasma"] .inner {
+    padding-inline: min(1.2rem, 4vw);
+  }
 }
 </style>
