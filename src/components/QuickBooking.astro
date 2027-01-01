@@ -12,7 +12,7 @@ const dock = document.querySelector<HTMLElement>('.quick-book');
 const hero = document.querySelector('.hero-actions');
 if(dock && hero){
  const update = () => {
-  dock.hidden = hero.getBoundingClientRect().bottom > 0 || !!document.querySelector('.menu[open],#fyb-analytics[open]') ||
+  dock.hidden = hero.getBoundingClientRect().bottom > 0 || !!document.querySelector('.menu[open],#site-privacy[open]') ||
    Array.from(document.querySelectorAll('.contact,.treatment-actions,footer,video')).some(el=>{
     const r=el.getBoundingClientRect(); return r.top<innerHeight && r.bottom>0;
    });

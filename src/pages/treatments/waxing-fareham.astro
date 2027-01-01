@@ -1,4 +1,5 @@
 ---
+import SitePrivacy from "../../components/SitePrivacy.astro";
 import TreatmentBreadcrumb from "../../components/TreatmentBreadcrumb.astro";
 import QuickBooking from "../../components/QuickBooking.astro";
 import TreatmentActions from "../../components/TreatmentActions.astro";
@@ -30,7 +31,7 @@ const schema = {"@context":"https://schema.org","@type":"Service","name":"Waxing
 <details id="waxing-options" class="service-switcher"><summary>Other waxing treatments</summary><div class="service-switcher-links"><a href="#mens-waxing">Men's Waxing</a><a href="#intimate-waxing">Hollywood, Brazilian &amp; Bikini</a><a href="#leg-facial-waxing">Leg, Facial &amp; Eyebrow Waxing</a></div></details>
 <section id="mens-waxing"><h2>Men's waxing in Fareham</h2><p>On <a href={booking}>Treatwell</a>, choose <a href={BOOKING_URL + '#serviceDetails=TR982417'}>Mens Back Waxing</a>, <a href={BOOKING_URL + '#serviceDetails=TR982421'}>Mens Chest Waxing</a> or <a href={BOOKING_URL + '#serviceDetails=TR982415'}>Mens Back &amp; Chest Waxing</a> for both areas in one visit. My treatment room at Abshot Country Club is private.</p></section>
 <section id="intimate-waxing"><h2>Hollywood, Brazilian and bikini waxing</h2><p>A Hollywood wax generally removes all the hair. A Brazilian usually leaves a small strip or shape. Check the appointment description for the exact areas included: <a href={BOOKING_URL + '#serviceDetails=TR982295'}>Hollywood Bikini Wax</a> or <a href={BOOKING_URL + '#serviceDetails=TR982296'}>Brazilian Bikini Waxing</a>. If you’re unsure, <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">ask me on WhatsApp</a>.</p><p class="service-switcher-back"><a href="#waxing-options">Back to waxing treatments</a></p></section>
-<section id="leg-facial-waxing"><h2>Leg, facial and eyebrow waxing</h2><p>From leg waxing to smaller areas such as the eyebrows and upper lip, my booking menu is the best place to check current options and availability. You can go straight to <a href={BOOKING_URL + '#serviceDetails=TR982294'}>Full Leg Wax</a>, <a href={BOOKING_URL + '#serviceDetails=TR982405'}>Half Leg Wax</a>, <a href={BOOKING_URL + '#serviceDetails=TR982397'}>Upper Lip Wax</a> or <a href={BOOKING_URL + '#serviceDetails=TR982282'}>Eyebrow Waxing</a>. Looking for brow shaping or tinting instead? Explore <a href="/treatments/brows-lashes-fareham/">my brows and lashes treatments</a>.</p><p class="service-switcher-back"><a href="#waxing-options">Back to waxing treatments</a></p></section>
+<section id="leg-facial-waxing"><h2>Leg, facial and eyebrow waxing</h2><p>From leg waxing to smaller areas such as the eyebrows and upper lip, my Treatwell booking menu is the best place to check current options and availability. You can go straight to <a href={BOOKING_URL + '#serviceDetails=TR982294'}>Full Leg Wax</a>, <a href={BOOKING_URL + '#serviceDetails=TR982405'}>Half Leg Wax</a>, <a href={BOOKING_URL + '#serviceDetails=TR982397'}>Upper Lip Wax</a> or <a href={BOOKING_URL + '#serviceDetails=TR982282'}>Eyebrow Waxing</a>. Looking for brow shaping or tinting instead? Explore <a href="/treatments/brows-lashes-fareham/">my brows and lashes treatments</a>.</p><p class="service-switcher-back"><a href="#waxing-options">Back to waxing treatments</a></p></section>
 <TreatmentActions />
 <section><h2 style="--word:5.8">Preparing for a waxing appointment</h2><p>Allow sufficient hair growth for the wax to grip, and avoid waxing over irritated, broken or sunburnt skin. Tell me about relevant skin treatments, medication or sensitivities before your appointment so I can advise whether waxing is suitable.</p></section>
 <section><h2>Waxing near Locks Heath, Whiteley and Park Gate</h2><p>For women’s and men’s waxing near Locks Heath, Whiteley or Park Gate, my private beauty studio is at Abshot Country Club in Titchfield Common, Fareham. Clients also visit from Warsash, Stubbington and Titchfield for facial, leg and other waxing appointments.</p><p>Free customer parking is available at the club. View <a href="/our-location/">travel and parking information for the salon</a> before your visit, then book the appropriate waxing treatment through Treatwell.</p></section>
@@ -60,7 +61,8 @@ const schema = {"@context":"https://schema.org","@type":"Service","name":"Waxing
 <QuickBooking />
 <footer><a href="/">Forever Young Beauty by Layla</a> · Titchfield Common, Fareham</footer>
 <SiteMenuBehaviour />
-<script src="/booking-tracking.js" defer></script>
+
+<SitePrivacy />
 </body></html>
 <style>
 /* Keep primary booking actions comfortably tappable on mobile. */

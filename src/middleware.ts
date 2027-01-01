@@ -66,15 +66,8 @@ export const onRequest = defineMiddleware(async ({ url }, next) => {
       // Dermaplaning and pregnancy massage links now live in src/pages/index.astro.
     }
 
-    // The public GA4 stream is production-only. The loader waits for opt-in.
-    const release = process.env.CF_PAGES_BRANCH === "main" && import.meta.env.PUBLIC_FYB_RELEASE !== "disabled";
-    const stream = "G-6RN0SM82ZM";
-    fixedHtml = fixedHtml.replace(/<script\b[^>]*src="\/booking-tracking\.js"[^>]*><\/script>/g, "");
     if (process.env.CF_PAGES_BRANCH !== "main" && path.startsWith("/watch/")) {
       fixedHtml = fixedHtml.replace("</head>", '<meta name="robots" content="noindex,follow"></head>');
-    }
-    if (release && /^G-[A-Z0-9]{6,16}$/.test(stream)) {
-      fixedHtml = fixedHtml.replace("</body>", `<script defer src="/booking-tracking.js" data-stream="${stream}"></script></body>`);
     }
 
     const headers = new Headers(response.headers);
