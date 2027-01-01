@@ -7,7 +7,7 @@ import TreatmentBreadcrumb from "../../components/TreatmentBreadcrumb.astro";
 import SiteMenuBehaviour from "../../components/SiteMenuBehaviour.astro";
 import SiteNavigation from "../../components/SiteNavigation.astro";
 import DesktopNav from "../../components/DesktopNav.astro";
-import { TREATMENT_PAGES, PROVIDER, DIRECTIONS_URL, BOOKING_URL, WHATSAPP_URL } from "../../data/site";
+import { TREATMENT_PAGES, PROVIDER, DIRECTIONS_URL, BOOKING_URL, serviceBookingUrl, WHATSAPP_URL } from "../../data/site";
 const path = "/treatments/caci-facials-fareham/";
 const title = "CACI Facials & Jowl Lift in Fareham | Forever Young Beauty";
 const description = "Interested in CACI facials or a targeted Jowl Lift? Explore facial toning with Layla near Fareham, Locks Heath and Whiteley. Book on Treatwell or ask on WhatsApp.";
@@ -30,10 +30,10 @@ const schema = {"@context":"https://schema.org","@type":"Service","name":"CACI N
 <section><h2>What is a CACI facial?</h2>
 <p>CACI uses low-level electrical currents, called microcurrents, to stimulate facial muscles. If you’re interested in facial toning without surgery, we can talk through what you’d like to achieve and what’s realistic for your skin. Results vary.</p></section>
 <details id="facial-options" class="service-switcher"><summary>Other face treatments</summary><div class="service-switcher-links"><a href="#jowl-lift">CACI Jowl Lift</a><a href="/treatments/dermaplaning-fareham/">Dermaplaning</a></div></details>
-<section id="full-face"><h2>Full-face CACI</h2><p>If you’d like to work on several areas in one appointment, choose <a href={BOOKING_URL + '#serviceDetails=TR4295287'}>CACI Non-Surgical Face Lift</a> (75 to 100 minutes depending on your option). We’ll look at your overall facial contours together and decide where to focus, from the cheeks to the lower face.</p></section>
+<section id="full-face"><h2>Full-face CACI</h2><p>If you’d like to work on several areas in one appointment, choose <a href={serviceBookingUrl("TR4295287")}>CACI Non-Surgical Face Lift</a> (75 to 100 minutes depending on your option). We’ll look at your overall facial contours together and decide where to focus, from the cheeks to the lower face.</p></section>
 <section id="jowl-lift"><h2>CACI Jowl Lift</h2>
-<p>The 45-minute <a href={BOOKING_URL + '#serviceDetails=TR4295288'}>CACI Jowl Lift</a> concentrates on the lower face and jawline. Choose this if that’s the area you’d like me to focus on. For a wider treatment across the face, look for a CACI facial on Treatwell.</p></section>
-<section><h2>Eye Revive and Hydratone</h2><p>For a shorter appointment focused on the eye area, look for <a href={BOOKING_URL + '#serviceDetails=TR4295286'}>CACI Eye Revive</a> (45 minutes). For a hydrating facial, choose <a href={BOOKING_URL + '#serviceDetails=TR4295285'}>CACI Hydratone</a> (one hour).</p><p>If you’d like LED alongside your full-face treatment, check the Celluma option under CACI Non-Surgical Face Lift.</p></section><TreatmentActions />
+<p>The 45-minute <a href={serviceBookingUrl("TR4295288")}>CACI Jowl Lift</a> concentrates on the lower face and jawline. Choose this if that’s the area you’d like me to focus on. For a wider treatment across the face, look for a CACI facial on Treatwell.</p></section>
+<section><h2>Eye Revive and Hydratone</h2><p>For a shorter appointment focused on the eye area, look for <a href={serviceBookingUrl("TR4295286")}>CACI Eye Revive</a> (45 minutes). For a hydrating facial, choose <a href={serviceBookingUrl("TR4295285")}>CACI Hydratone</a> (one hour).</p><p>If you’d like LED alongside your full-face treatment, check the Celluma option under CACI Non-Surgical Face Lift.</p></section><TreatmentActions />
 <section><h2>Comparing facial treatments</h2><p>If you are comparing other approaches to facial skincare, you can also read about <a href="/treatments/microneedling-fareham/">microneedling in Fareham</a> or <a href="/treatments/dermaplaning-fareham/">dermaplaning</a>. These are different treatments with different aims.</p></section>
 <section><h2 style="--word:5.8">Before and after your CACI appointment</h2>
 <p>If you have any skin sensitivities, health conditions or implanted devices, <a href={WHATSAPP_URL}>message me before booking</a>. We’ll check suitability together. I’ll explain what to expect, how often to visit and how to care for your skin afterwards.</p>

@@ -7,7 +7,7 @@ import "../../styles/treatment-editorial.css";
 import SiteMenuBehaviour from "../../components/SiteMenuBehaviour.astro";
 import SiteNavigation from "../../components/SiteNavigation.astro";
 import DesktopNav from "../../components/DesktopNav.astro";
-import { TREATMENT_PAGES, PROVIDER, DIRECTIONS_URL, BOOKING_URL, WHATSAPP_URL } from "../../data/site";
+import { TREATMENT_PAGES, PROVIDER, DIRECTIONS_URL, BOOKING_URL, serviceBookingUrl, WHATSAPP_URL } from "../../data/site";
 const path = "/treatments/brows-lashes-fareham/";
 const title = "Eyebrow Waxing, Brow & Lash Tinting in Fareham | Layla";
 const description = "Eyebrow shaping, waxing and lash or brow tinting at Abshot Country Club near Locks Heath. Book a Patch Test on Treatwell.";
@@ -47,12 +47,12 @@ const schema = {
 
     <section id="brow-shaping">
       <h2>Eyebrow waxing and shaping</h2>
-      <p>If you like your current shape and just want stray hairs tidied up, tell me before we start. If you’d like to change the shape, we can talk through how much of the arch and thickness you want to keep.</p><p>See <a href={BOOKING_URL + '#serviceDetails=TR982282'}>Eyebrow Waxing</a> on Treatwell.</p>
+      <p>If you like your current shape and just want stray hairs tidied up, tell me before we start. If you’d like to change the shape, we can talk through how much of the arch and thickness you want to keep.</p><p>See <a href={serviceBookingUrl("TR982282")}>Eyebrow Waxing</a> on Treatwell.</p>
     <p class="service-switcher-back"><a href="#brow-lash-options">Back to brow and lash treatments</a></p></section>
 <details id="brow-lash-options" class="service-switcher"><summary>Other brow and lash treatments</summary><div class="service-switcher-links"><a href="#brow-shaping">Eyebrow Waxing &amp; Shaping</a><a href="#brow-lash-tinting">Brow &amp; Lash Tinting</a></div></details>
     <section id="brow-lash-tinting">
       <h2>Eyebrow and eyelash tinting</h2>
-      <p>Tinting adds colour to your natural brow hairs or lashes. For either option, look for <a href={BOOKING_URL + '#serviceDetails=TR982280'}>Eyebrow &amp; Eyelash Tinting</a> on my Treatwell menu.</p>
+      <p>Tinting adds colour to your natural brow hairs or lashes. For either option, look for <a href={serviceBookingUrl("TR982280")}>Eyebrow &amp; Eyelash Tinting</a> on my Treatwell menu.</p>
       <p>Treatwell asks for a patch test at least 48 hours before tinting. You can <a href={BOOKING_URL}>book a Patch Test on Treatwell</a>. If you’re unsure whether you need one or how far ahead to book it, <a href={WHATSAPP_URL}>message me on WhatsApp</a>.</p>
     <p class="service-switcher-back"><a href="#brow-lash-options">Back to brow and lash treatments</a></p></section>
     <section>
