@@ -1,0 +1,16 @@
+/* Keep content readable when visitors increase their browser text size.
+   Long words can break only when they cannot fit on a line. */
+main { overflow-wrap: anywhere; }
+/* Headings are sized to fit whole words on small screens, so never split them.
+   Buttons and link tiles split a word only as a last resort. */
+main :is(h1, h2, h3) { overflow-wrap: normal; }
+main :is(.button, .btn, .contact-action, .enquiry, .treatment-actions a, .links a, .social-links a) { overflow-wrap: break-word; }
+
+/* Override legacy page-scoped nowrap rules on these two elements only. */
+.top .brand strong,
+body .postcode-nowrap {
+  white-space: normal !important;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.top .brand { min-width: 0; }

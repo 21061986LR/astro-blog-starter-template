@@ -242,7 +242,7 @@ const schema = {
       h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 500; }
       img, video { max-width: 100%; height: auto; display: block; }
       a { color: var(--gold-dark); }
-      .wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.25rem; }
+      .wrap { max-width: 1040px; margin: 0 auto; padding: 0 min(1.25rem, 6.25vw); }
       section { padding: 3.5rem 0; }
       section + section { border-top: 1px solid var(--line); }
       .eyebrow {
@@ -323,7 +323,7 @@ const schema = {
       }
 
 
-      .first-visit-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.25rem; }
+      .first-visit-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(180px, 11rem)), 1fr)); gap: 1rem; margin-top: 1.25rem; }
       .first-visit-steps > div { padding: 1.2rem; border: 1px solid var(--line); border-radius: 14px; background: var(--mist); }
       .first-visit-steps h3 { font-size: 1.1rem; line-height: 1.35; margin-bottom: .5rem; }
       .first-visit-steps p { font-size: .94rem; color: var(--soft); }
@@ -490,7 +490,7 @@ const schema = {
       .eyebrow,.btn-gold-ghost{color:#795f32}
       h2{font-size:clamp(1.85rem,3.5vw,2.65rem)}
       #treatments h2{margin-bottom:1.8rem}
-      .collections,.more-services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.65rem}
+      .collections,.more-services{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(30%,12rem)),1fr));gap:1.65rem}
       .collections img{width:100%;aspect-ratio:1.5;object-fit:cover;object-position:center 43%;border-radius:14px}
       .collections article:nth-child(2) img{object-position:center 49%}
       .collections h3{font-size:1.6rem;margin:.75rem 0 .2rem}

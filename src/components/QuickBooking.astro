@@ -1,7 +1,12 @@
 ---
 import { BOOKING_URL, WHATSAPP_URL } from "../data/site";
+
+// Pages about one treatment pass its Treatwell service code; the others open the full menu.
+interface Props { service?: string; label?: string }
+const { service, label = "Book on Treatwell" } = Astro.props;
+const href = service ? `${BOOKING_URL}#serviceDetails=${service}` : BOOKING_URL;
 ---
-<div class="quick-book" hidden><a href={BOOKING_URL}>Book on Treatwell</a><a href={WHATSAPP_URL}>WhatsApp Layla</a></div>
+<div class="quick-book" hidden><a href={href}>{label}</a><a href={WHATSAPP_URL}>WhatsApp Layla</a></div>
 <script>
 const dock = document.querySelector<HTMLElement>('.quick-book');
 const hero = document.querySelector('.hero-actions');

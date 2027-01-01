@@ -1,3 +1,6 @@
+/* Enlarged text: spacing gives way first, so headings can grow with the visitor's setting.
+   Only a heading marked with --word (its longest word, in em) is limited, and only to the
+   largest size at which that word still fits the screen. Default text size is unaffected. */
 main .hero.treatment-cover{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:stretch;padding:0;background:#19394a;color:white}
 .treatment-cover .cover-photo{grid-area:1/2;width:100%;height:0;min-height:100%;min-width:0;object-fit:cover;object-position:50% 43%;align-self:stretch;aspect-ratio:1.35}
 main .treatment-cover .inner{grid-area:1/1;align-self:center;max-width:42rem;text-align:left;padding:clamp(2rem,4vw,4rem);margin:0 0 0 auto}
@@ -10,13 +13,14 @@ main .treatment-cover .booking-note{font-size:.92rem;line-height:1.45;margin:1re
 main .booking-note a{color:inherit}
 main:has(.treatment-cover) .content{max-width:790px;padding-block:2rem 4rem}
 main:has(.treatment-cover) .content h2{font-weight:400;font-size:clamp(1.65rem,3vw,2.1rem);text-wrap:balance}
+main:has(.treatment-cover) .content h3{font-size:min(1.17em,calc(var(--room,87vw)/var(--word,1)))}
 main:has(.treatment-cover) .content section+section:not(.contact){border-top:1px solid #e6e1d7;padding-top:1rem}
-main:has(.treatment-cover) .content .contact{background:#f7f4ee;padding:clamp(1.25rem,4vw,2.5rem)}
+main:has(.treatment-cover) .content .contact{background:#f7f4ee;padding:min(clamp(1.25rem,4vw,2.5rem),6.25vw)}
 @media(max-width:800px){
  main .hero.treatment-cover{display:flex;flex-direction:column}
  main .treatment-cover .cover-photo{min-height:0;height:clamp(145px,44vw,275px);aspect-ratio:auto;object-position:50% 44%}
- main .treatment-cover .inner{padding:1.55rem 1.2rem;text-align:center;margin:auto}
- main .treatment-cover h1{font-size:clamp(1.85rem,6.7vw,2.45rem)}
+ main .treatment-cover .inner{padding:1.55rem min(1.2rem,6vw);text-align:center;margin:auto}
+ main .treatment-cover h1{font-size:min(clamp(1.85rem,6.7vw,2.45rem),calc(var(--room,87vw)/var(--word,1)))}
  main .treatment-cover .lead{font-size:1rem}
  main:has(.treatment-cover) .content .service-switcher>summary{width:100%}
 }
@@ -43,12 +47,12 @@ main .treatment-cover[data-family="massage"] .cover-photo{object-position:50% 24
 .studio-view img{display:block;width:100%;aspect-ratio:2;object-fit:cover;object-position:50% 70%;border-radius:12px}
 .studio-view figcaption{font-size:.92rem;margin-top:.45rem}
 @media(max-width:800px){main .treatment-cover .hero-actions{justify-content:center}}
-@media(max-width:430px){main .treatment-cover .hero-actions .button{flex:1 1 155px;font-size:.92rem;padding:.66rem .5rem}}
+@media(max-width:430px){main .treatment-cover .hero-actions .button{flex:1 1 max(155px,8.5rem);font-size:.92rem;padding:.66rem .5rem}}
 
 body:has(.treatment-cover){font-family:"Avenir Next","Segoe UI",system-ui,sans-serif}
 main .content .choices{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));margin-block:1.3rem}
-main .choices article{background:#f7f4ee;border-radius:14px;padding:1.2rem;border-top:3px solid #bc9f68}
-main .choices article h3{font:1.35rem Georgia,serif;margin:0 0 .75rem}
+main .choices article{background:#f7f4ee;border-radius:14px;padding:min(1.2rem,6vw);border-top:3px solid #bc9f68}
+main .content .choices article h3{font:min(1.35rem,calc(var(--room,87vw)/var(--word,1))) Georgia,serif;margin:0 0 .75rem}
 main .choices article p{margin:0}
 main .content :is(p,li) a:not(.button){color:#17425b;text-decoration:underline;text-underline-offset:.18em}
 main .content section{scroll-margin-top:6rem}
@@ -59,9 +63,15 @@ main .content section{scroll-margin-top:6rem}
 main .hero.treatment-cover .inner{padding:1rem}
 main .hero.treatment-cover .hero-actions .button{flex:1 1 0;min-width:0;font-size:.875rem;line-height:1.25;min-height:56px;padding:.5rem .25rem}
 main .hero.treatment-cover .lead{margin-bottom:.7rem;font-size:1rem;line-height:1.42}
-main .hero.treatment-cover h1{margin:.4rem auto .65rem;font-size:1.75rem}
+main .hero.treatment-cover h1{margin:.4rem auto .65rem;font-size:min(1.75rem,calc(var(--room,87vw)/var(--word,1)))}
 }
 
 main .hero.treatment-cover[data-family="chemical-peels"] .cover-photo{object-position:50% 22%}
 main .hero.treatment-cover[data-family="jet-plasma"] .cover-photo{object-position:50% 51%}
 main a[href*="#serviceDetails="]{color:inherit;text-decoration:underline;text-underline-offset:.16em}
+
+main:has(.treatment-cover) .content{padding-inline:min(1.25rem,6.25vw)}
+main .content .button{padding-inline:min(1.4rem,7vw)}
+main .content .contact-actions a.contact-action.contact-action{padding-inline:min(1.25rem,6.25vw)}
+main .content .links{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(210px,12.5rem)),1fr))}
+main :is(.contact,.choices){--room:74vw}
